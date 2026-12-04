@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Книжковий Миколай">
+  <circle cx="60" cy="60" r="58" fill="#0B4A85"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#FFD24A" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <!-- митра -->
+  <path d="M38 50 L42 22 Q60 6 78 22 L82 50 Z" fill="#D23A2E"/>
+  <path d="M60 14 V48 M52 28 H68" stroke="#FFD24A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M38 50 H82" stroke="#FFD24A" stroke-width="5" stroke-linecap="round"/>
+  <!-- обличчя -->
+  <ellipse cx="60" cy="62" rx="17" ry="14" fill="#F6C9A4"/>
+  <circle cx="53" cy="60" r="2.2" fill="#0B2540"/>
+  <circle cx="67" cy="60" r="2.2" fill="#0B2540"/>
+  <!-- борода -->
+  <path d="M40 60 Q40 98 60 104 Q80 98 80 60 Q74 74 60 74 Q46 74 40 60 Z" fill="#FFFFFF"/>
+  <path d="M50 72 Q55 68 60 71 Q65 68 70 72" fill="none" stroke="#E4E9EF" stroke-width="3" stroke-linecap="round"/>
+  <!-- книга -->
+  <g transform="rotate(-10 86 88)">
+    <rect x="70" y="74" width="30" height="26" rx="2" fill="#00A0E3"/>
+    <rect x="72" y="76" width="26" height="4" fill="#FFFFFF" opacity=".85"/>
+    <path d="M85 74 V100" stroke="#0B4A85" stroke-width="2"/>
+  </g>
+</svg>
