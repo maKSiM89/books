@@ -52,9 +52,13 @@
     const slides = photos.map((p, k) =>
       `<img src="${esc(p)}" alt="${esc(b.title)} — фото ${k + 1}" ${k ? 'loading="lazy"' : ""}>`).join("");
     const nav = photos.length > 1
-      ? `<div class="slider__dots">${photos.map((_, k) => `<button type="button" class="slider__dot${k ? "" : " is-active"}" data-go="${k}" aria-label="Фото ${k + 1}"></button>`).join("")}</div>`
+      ? `<div class="slider__bar">
+           <button type="button" class="slider__btn" data-dir="-1" aria-label="Попереднє фото">‹</button>
+           <div class="slider__dots">${photos.map((_, k) => `<button type="button" class="slider__dot${k ? "" : " is-active"}" data-go="${k}" aria-label="Фото ${k + 1}"></button>`).join("")}</div>
+           <button type="button" class="slider__btn" data-dir="1" aria-label="Наступне фото">›</button>
+         </div>`
       : "";
-    return `<div class="slider" data-count="${photos.length}"><div class="slider__track">${slides}</div>${nav}</div>`;
+    return `<div class="slider" data-count="${photos.length}"><div class="slider__viewport"><div class="slider__track">${slides}</div></div>${nav}</div>`;
   }
 
   function cardHTML(b, i) {
@@ -104,10 +108,11 @@
   function initSliders() {
     const grid = $("#grid");
     grid.addEventListener("click", (e) => {
-      const btn = e.target.closest(".slider__dot");
+      const btn = e.target.closest(".slider__dot, .slider__btn");
       if (!btn) return;
       const slider = btn.closest(".slider");
-      slideTo(slider, +btn.dataset.go);
+      const cur = +(slider.dataset.idx || 0);
+      slideTo(slider, btn.dataset.go !== undefined ? +btn.dataset.go : cur + +btn.dataset.dir);
     });
     // свайп на телефоні
     let x0 = null;

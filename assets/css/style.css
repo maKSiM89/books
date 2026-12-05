@@ -88,8 +88,8 @@ a { color: inherit; }
 .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
   display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
 .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(11,74,133,.16); }
-.card__img { position: relative; aspect-ratio: 3 / 4; background: #E8EFF7; }
-.card__img img { width: 100%; height: 100%; object-fit: cover; }
+.card__img { position: relative; overflow: hidden; flex-shrink: 0; aspect-ratio: 3 / 4; background: #E8EFF7; }
+.card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cover { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 1.2rem;
   font: 600 1.05rem/1.25 var(--display); color: #fff; background: linear-gradient(150deg, var(--c1), var(--c2)); }
 .badge { position: absolute; top: .8rem; left: .8rem; background: var(--red); color: #fff; font-size: .78rem; font-weight: 500; padding: .25rem .7rem; border-radius: 999px; }
@@ -158,11 +158,18 @@ a { color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 
-/* Слайдер фото */
+/* Слайдер фото: стрілки й крапки — поверх фото, напівпрозорі */
 .slider { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.slider__viewport { height: 100%; overflow: hidden; }
 .slider__track { display: flex; height: 100%; transition: transform .35s ease; }
 .slider__track img { flex: 0 0 100%; min-width: 0; }
-  background: rgba(255,255,255,.85); color: var(--navy); font-size: 1.5rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 .15rem; }
-.slider__dots { position: absolute; bottom: .6rem; left: 0; right: 0; display: flex; justify-content: center; gap: .4rem; }
-.slider__dot { width: .6rem; height: .6rem; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.6); box-shadow: 0 0 3px rgba(0,0,0,.4); cursor: pointer; }
-.slider__dot.is-active { background: var(--gold); }
+.slider__bar { position: absolute; inset: 0; pointer-events: none; }
+.slider__btn { pointer-events: auto; position: absolute; top: 50%; transform: translateY(-50%); width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%;
+  background: rgba(0,0,0,.35); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 .15rem;
+  opacity: .75; transition: opacity .2s, background .2s; }
+.slider__btn:hover { opacity: 1; background: rgba(0,0,0,.6); }
+.slider__btn[data-dir="-1"] { left: .5rem; } .slider__btn[data-dir="1"] { right: .5rem; }
+.slider__dots { pointer-events: auto; position: absolute; bottom: .6rem; left: 50%; transform: translateX(-50%); display: flex; gap: .45rem;
+  padding: .3rem .55rem; border-radius: 999px; background: rgba(0,0,0,.3); }
+.slider__dot { width: .55rem; height: .55rem; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; }
+.slider__dot.is-active { background: #fff; }

@@ -11,6 +11,14 @@
       "status": "sell",
       "author": "Нік Вуйчич",
       "date": 2016
+    },
+    {
+      "photos": [
+        "assets/img/books/2/1926924433_310_430.jpeg"
+      ],
+      "title": "Кримінальна справа В. Стуса",
+      "price": 300,
+      "status": "sell"
     }
   ]
 }
