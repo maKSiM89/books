@@ -1,8 +1,9 @@
 // Налаштування сайту. Тут — усе, що можна міняти без правки коду.
 window.SITE_CONFIG = {
-  // URL веб-застосунку Google Apps Script (див. apps-script/README.md).
-  // Порожній рядок → сайт показує кеш із data/books.json.
-  API_URL: "",
+  // Куди приходять замовлення (сервіс FormSubmit.co надсилає лист на цю пошту).
+  // ⚠️ Перше замовлення: FormSubmit надішле на цю пошту лист із кнопкою «Activate» — підтвердіть його.
+  ORDER_EMAIL: "maksim4uk@gmail.com",
+  ORDER_SUBJECT: "Книжковий Миколай (Ужгород)",
 
   // Банка Monobank. ⚠️ ТЕСТОВЕ посилання — замініть на справжнє.
   MONO_JAR_URL: "https://send.monobank.ua/jar/TEST000000",

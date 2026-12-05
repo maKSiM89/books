@@ -2,8 +2,9 @@
   "use strict";
   const CFG = window.SITE_CONFIG || {};
   const $ = (s) => document.querySelector(s);
-  const STATUS = { SALE: "продаж", PENDING: "в обробці", PAID: "сплачено" };
-  const COVER_COLORS = [["#0B4A85", "#00A0E3"], ["#D23A2E", "#F08A3C"], ["#1E7F5C", "#5CC28F"], ["#5B3FA0", "#9B7BE0"], ["#B8860B", "#FFD24A"]];
+  const STATUS = { SALE: "sell", PENDING: "progress", SOLD: "sold" };
+  const RESERVED_KEY = "reservedBooks";
+  const COVER_COLORS = [["#0B4A85", "#00A0E3"], ["#D23A2E", "#F08A3C"], ["#1E7F5C", "#5CC28F"], ["#5B3FA0", "#9B7BE0"]];
 
   let books = [];
   let current = null;
@@ -12,13 +13,6 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (s) => String(s ?? "").trim().toLowerCase();
   const num = (v) => { const n = parseFloat(String(v).replace(",", ".").replace(/[^\d.]/g, "")); return isNaN(n) ? 0 : n; };
-
-  // Посилання Google Drive → пряме посилання на зображення
-  function driveImage(url) {
-    if (!url) return "";
-    const m = String(url).match(/\/d\/([\w-]{10,})/) || String(url).match(/[?&]id=([\w-]{10,})/);
-    return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w600` : url;
-  }
 
   // +380XXXXXXXXX або null
   function normalizePhone(raw) {
@@ -33,53 +27,51 @@
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => t.classList.remove("show"), 4500);
+    toast._t = setTimeout(() => t.classList.remove("show"), 6000);
   }
 
   /* ---------- Дані ---------- */
   async function loadBooks() {
-    const notice = $("#data-notice");
     try {
-      if (!CFG.API_URL) throw new Error("no-api");
-      const r = await fetch(CFG.API_URL, { cache: "no-store" });
-      const data = await r.json();
-      if (!data.ok) throw new Error(data.error || "api");
-      return data.books;
-    } catch (e) {
       const r = await fetch("data/books.json", { cache: "no-store" });
       const data = await r.json();
-      if (e.message === "no-api") {
-        notice.textContent = "Демо-режим: показано тестові книги. Після підключення Google-таблиці тут з'являться справжні.";
-      } else {
-        notice.textContent = "Не вдалося отримати актуальний список, показано збережену копію.";
-      }
-      notice.hidden = false;
       return data.books || [];
+    } catch (e) {
+      const n = $("#data-notice");
+      n.textContent = "Не вдалося завантажити список книг. Оновіть сторінку або спробуйте пізніше.";
+      n.hidden = false;
+      return [];
     }
   }
 
   /* ---------- Рендер ---------- */
-  function cardHTML(b, i) {
-    const st = norm(b.status);
-    const reserved = st === STATUS.PENDING;
-    const img = driveImage(b.photo);
+  function mediaHTML(b, i) {
     const [c1, c2] = COVER_COLORS[i % COVER_COLORS.length];
-    const media = img
-      ? `<img src="${esc(img)}" alt="Обкладинка: ${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'cover',style:'--c1:${c1};--c2:${c2}',textContent:this.alt.replace('Обкладинка: ','')}))">`
-      : `<div class="cover" style="--c1:${c1};--c2:${c2}">${esc(b.title)}</div>`;
-    const meta = [b.pages && `📖 ${esc(b.pages)} с.`, b.year && `📅 ${esc(b.year)}`].filter(Boolean).join("</span><span>");
+    const photos = Array.isArray(b.photos) ? b.photos.filter(Boolean) : [];
+    if (!photos.length) return `<div class="cover" style="--c1:${c1};--c2:${c2}">${esc(b.title)}</div>`;
+    const slides = photos.map((p, k) =>
+      `<img src="${esc(p)}" alt="${esc(b.title)} — фото ${k + 1}" ${k ? 'loading="lazy"' : ""}>`).join("");
+    const nav = photos.length > 1
+      ? `<div class="slider__dots">${photos.map((_, k) => `<button type="button" class="slider__dot${k ? "" : " is-active"}" data-go="${k}" aria-label="Фото ${k + 1}"></button>`).join("")}</div>`
+      : "";
+    return `<div class="slider" data-count="${photos.length}"><div class="slider__track">${slides}</div>${nav}</div>`;
+  }
+
+  function cardHTML(b, i) {
+    const reserved = norm(b.status) === STATUS.PENDING;
+    const meta = [b.pages && `📖 ${esc(b.pages)} с.`, b.date && `📅 ${esc(b.date)}`].filter(Boolean).map((t) => `<span>${t}</span>`).join("");
     return `
       <article class="card${reserved ? " card--reserved" : ""}">
-        <div class="card__img">${media}${reserved ? '<span class="badge">Заброньовано</span>' : ""}</div>
+        <div class="card__img">${mediaHTML(b, i)}${reserved ? '<span class="badge">Заброньовано</span>' : ""}</div>
         <div class="card__body">
           <h3 class="card__title">${esc(b.title)}</h3>
           ${b.author ? `<p class="card__author">${esc(b.author)}</p>` : ""}
-          <p class="card__meta"><span>${meta}</span></p>
+          <p class="card__meta">${meta}</p>
           <div class="card__foot">
             <span class="price">${esc(num(b.price))} ${esc(CFG.CURRENCY || "грн")}</span>
             ${reserved
               ? '<button class="btn btn--gold" disabled>Заброньовано</button>'
-              : `<button class="btn btn--gold" data-buy="${esc(b.id)}">Придбати</button>`}
+              : `<button class="btn btn--gold" data-buy="${i}">Придбати</button>`}
           </div>
         </div>
       </article>`;
@@ -88,56 +80,111 @@
   function render() {
     const q = norm($("#search").value);
     const sort = $("#sort").value;
-    let list = books.filter((b) => norm(b.status) !== STATUS.PAID && (norm(b.title) + " " + norm(b.author)).includes(q));
+    // індекс у масиві books використовуємо як ID книги
+    let list = books.map((b, i) => ({ b, i })).filter(({ b }) => norm(b.status) !== STATUS.SOLD && norm(b.title).includes(q));
     const cmp = {
-      "price-asc": (a, b) => num(a.price) - num(b.price),
-      "price-desc": (a, b) => num(b.price) - num(a.price),
-      "year-desc": (a, b) => num(b.year) - num(a.year),
+      "price-asc": (a, c) => num(a.b.price) - num(c.b.price),
+      "price-desc": (a, c) => num(c.b.price) - num(a.b.price),
     }[sort];
-    if (cmp) list = [...list].sort(cmp);
-    // Доступні — спершу
-    list = [...list].sort((a, b) => (norm(a.status) === STATUS.PENDING) - (norm(b.status) === STATUS.PENDING));
-    $("#grid").innerHTML = list.map(cardHTML).join("");
+    if (cmp) list.sort(cmp);
+    list.sort((a, c) => (norm(a.b.status) === STATUS.PENDING) - (norm(c.b.status) === STATUS.PENDING));
+    $("#grid").innerHTML = list.map(({ b, i }) => cardHTML(b, i)).join("");
     $("#empty").hidden = list.length > 0;
+  }
+
+  /* ---------- Слайдер ---------- */
+  function slideTo(slider, idx) {
+    const n = +slider.dataset.count;
+    idx = (idx + n) % n;
+    slider.dataset.idx = idx;
+    slider.querySelector(".slider__track").style.transform = `translateX(-${idx * 100}%)`;
+    slider.querySelectorAll(".slider__dot").forEach((d, k) => d.classList.toggle("is-active", k === idx));
+  }
+
+  function initSliders() {
+    const grid = $("#grid");
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".slider__dot");
+      if (!btn) return;
+      const slider = btn.closest(".slider");
+      slideTo(slider, +btn.dataset.go);
+    });
+    // свайп на телефоні
+    let x0 = null;
+    grid.addEventListener("touchstart", (e) => { x0 = e.target.closest(".slider") ? e.touches[0].clientX : null; }, { passive: true });
+    grid.addEventListener("touchend", (e) => {
+      const slider = e.target.closest(".slider");
+      if (x0 === null || !slider || +slider.dataset.count < 2) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) slideTo(slider, +(slider.dataset.idx || 0) + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
+
+  // Після успішного замовлення книга стає «progress» (у цьому браузері; у books.json змінюється вручну)
+  function reserve(b) {
+    b.status = STATUS.PENDING;
+    try {
+      const saved = JSON.parse(localStorage.getItem(RESERVED_KEY) || "[]");
+      if (!saved.includes(b.title)) localStorage.setItem(RESERVED_KEY, JSON.stringify([...saved, b.title]));
+    } catch (e) { /* localStorage недоступний — не страшно */ }
+  }
+
+  function applyReserved(list) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(RESERVED_KEY) || "[]");
+      list.forEach((b) => { if (b.status === STATUS.SALE && saved.includes(b.title)) b.status = STATUS.PENDING; });
+    } catch (e) { /* ignore */ }
+    return list;
   }
 
   /* ---------- Покупка ---------- */
   const modal = $("#buy-modal");
 
-  function openBuy(id) {
-    current = books.find((b) => String(b.id) === String(id));
+  function openBuy(i) {
+    current = books[i];
     if (!current) return;
     $("#buy-book").textContent = `«${current.title}» — ${num(current.price)} ${CFG.CURRENCY || "грн"}`;
-    $("#phone-error").textContent = "";
+    $("#buy-error").textContent = "";
+    $("#name").value = "";
     $("#phone").value = "";
     modal.showModal();
-    $("#phone").focus();
+    $("#name").focus();
   }
 
   async function submitBuy(e) {
     e.preventDefault();
     if (e.submitter && e.submitter.value === "cancel") return modal.close();
+    const name = $("#name").value.trim();
     const phone = normalizePhone($("#phone").value);
-    if (!phone) { $("#phone-error").textContent = "Введіть український номер у форматі +380XXXXXXXXX"; return; }
+    if (!name) { $("#buy-error").textContent = "Введіть, будь ласка, ім'я."; return; }
+    if (!phone) { $("#buy-error").textContent = "Введіть український номер у форматі +380XXXXXXXXX"; return; }
     const btn = $("#buy-submit");
     btn.disabled = true; btn.textContent = "Надсилаємо…";
     try {
-      if (CFG.API_URL) {
-        const r = await fetch(CFG.API_URL, { method: "POST", body: JSON.stringify({ action: "reserve", id: current.id, phone }) });
-        const data = await r.json();
-        if (!data.ok) throw new Error(data.error || "Помилка");
-      }
-      current.status = "В Обробці";
+      const r = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CFG.ORDER_EMAIL)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: CFG.ORDER_SUBJECT,
+          _captcha: "false",
+          _template: "table",
+          "Ім'я": name,
+          "Телефон": phone,
+          "Книга": current.title,
+        }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || data.success === "false" || data.success === false) throw new Error(data.message || "send");
+      reserve(current);
       modal.close();
       render();
-      toast(CFG.API_URL ? "Дякуємо! Книгу заброньовано — організатори вам зателефонують." : "Демо-режим: бронювання не надіслано в таблицю.");
+      toast("Дякуємо! Замовлення надіслано — організатори вам зателефонують.");
     } catch (err) {
-      $("#phone-error").textContent = err.message === "already_reserved"
-        ? "На жаль, цю книгу щойно забронювали. Оберіть іншу 💛"
-        : "Не вдалося надіслати. Спробуйте ще раз за хвилину.";
-      if (err.message === "already_reserved") { current.status = "В Обробці"; render(); }
+      console.error("Order send failed:", err.message);
+      $("#buy-error").textContent = "Не вдалося надіслати. Спробуйте ще раз за хвилину.";
     } finally {
-      btn.disabled = false; btn.textContent = "Забронювати";
+      btn.disabled = false; btn.textContent = "Замовити";
     }
   }
 
@@ -170,11 +217,12 @@
     $("#year").textContent = new Date().getFullYear();
     initNav();
     renderQR();
-    $("#grid").addEventListener("click", (e) => { const id = e.target.dataset.buy; if (id) openBuy(id); });
+    initSliders();
+    $("#grid").addEventListener("click", (e) => { const id = e.target.dataset.buy; if (id !== undefined) openBuy(+id); });
     $("#buy-form").addEventListener("submit", submitBuy);
     $("#search").addEventListener("input", render);
     $("#sort").addEventListener("change", render);
-    books = await loadBooks();
+    books = applyReserved(await loadBooks());
     render();
   });
 })();

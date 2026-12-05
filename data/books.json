@@ -1,11 +1,16 @@
 {
-  "updated": "demo",
   "books": [
-    { "id": "1", "title": "Тіні забутих предків", "author": "Михайло Коцюбинський", "photo": "", "price": 250, "pages": 128, "year": 2021, "status": "Продаж" },
-    { "id": "2", "title": "Захар Беркут", "author": "Іван Франко", "photo": "", "price": 220, "pages": 224, "year": 2019, "status": "Продаж" },
-    { "id": "3", "title": "Лісова пісня", "author": "Леся Українка", "photo": "", "price": 180, "pages": 160, "year": 2020, "status": "В Обробці" },
-    { "id": "4", "title": "Кайдашева сім'я", "author": "Іван Нечуй-Левицький", "photo": "", "price": 200, "pages": 192, "year": 2018, "status": "Продаж" },
-    { "id": "5", "title": "Зачарована Десна", "author": "Олександр Довженко", "photo": "", "price": 190, "pages": 144, "year": 2022, "status": "Продаж" },
-    { "id": "6", "title": "Енеїда", "author": "Іван Котляревський", "photo": "", "price": 300, "pages": 320, "year": 2023, "status": "Продаж" }
+    {
+      "photos": [
+        "assets/img/books/1/1.jpg",
+        "assets/img/books/1/2.jpg"
+      ],
+      "title": "Життя без обмежень",
+      "pages": 300,
+      "price": 200,
+      "status": "sell",
+      "author": "Нік Вуйчич",
+      "date": 2016
+    }
   ]
 }

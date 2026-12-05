@@ -3,29 +3,35 @@
 Благодійний книжковий ярмарок на підтримку закарпатських військових.
 Організатори: Рух підтримки закарпатських військових та ЗОУНБ ім. Ф. Потушняка.
 
-- Вимоги проєкту: [REQUIREMENTS.md](REQUIREMENTS.md)
-- Підключення Google-таблиці: [apps-script/README.md](apps-script/README.md)
+Вимоги проєкту: [REQUIREMENTS.md](REQUIREMENTS.md)
 
 ## Структура
 ```
 index.html            — сторінка
-assets/css/style.css  — стилі (адаптив)
-assets/js/config.js   — налаштування: API_URL, банка Monobank
-assets/js/app.js      — каталог, бронювання, QR
-data/books.json       — кеш / демо-дані
-apps-script/Code.gs   — бекенд у Google Apps Script
-scripts/sync-books.mjs — команда синхронізації кешу
+assets/css/style.css  — стилі (адаптив, слайдер)
+assets/js/config.js   — налаштування: пошта замовлень, банка Monobank
+assets/js/app.js      — каталог, слайдер фото, замовлення, QR
+assets/img/books/<N>/ — фото книг (JPG)
+data/books.json       — список книг (редагується вручну)
 ```
+
+## Як додати книгу (вручну)
+1. Покладіть фото (JPG, до ~900 px завширшки) у `assets/img/books/<N>/`.
+2. Додайте запис у `data/books.json`:
+```json
+{ "photos": ["assets/img/books/2/1.jpg", "assets/img/books/2/2.jpg"],
+  "title": "Назва", "author": "Автор", "date": 2020, "pages": 200, "price": 150, "status": "sell" }
+```
+`status`: `sell` (продаж) · `progress` (показується як «Заброньовано») · `sold` (ховається). `date` — рік випуску, `author` — автор.
+
+## Замовлення
+Форма «Придбати» (ім'я + телефон) надсилає лист на пошту з `config.js` через [FormSubmit](https://formsubmit.co)
+з темою «Книжковий Миколай (Ужгород)». **Після першого замовлення** FormSubmit надішле лист-активацію — підтвердіть його.
+Статус книги в `books.json` змінюється вручну.
 
 ## Локальний перегляд
 ```bash
 python3 -m http.server 8000   # → http://localhost:8000
-```
-
-## Синхронізація книг
-Сайт сам читає таблицю наживо. Оновити резервний кеш:
-```bash
-node scripts/sync-books.mjs
 ```
 
 ## Гілки
