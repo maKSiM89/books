@@ -2,23 +2,198 @@
   "books": [
     {
       "photos": [
-        "assets/img/books/1/1.jpg",
-        "assets/img/books/1/2.jpg"
+        "assets/img/books/1/1.jpg"
+      ],
+      "title": "Кримінальна справа В. Стуса",
+      "price": 300,
+      "status": "sell"
+    },
+    {
+      "photos": [
+        "assets/img/books/2/1.jpg",
+        "assets/img/books/2/2.jpg"
       ],
       "title": "Життя без обмежень",
-      "pages": 300,
-      "price": 200,
+      "price": 300,
       "status": "sell",
+      "pages": 352,
       "author": "Нік Вуйчич",
       "date": 2016
     },
     {
       "photos": [
-        "assets/img/books/2/1926924433_310_430.jpeg"
+        "assets/img/books/3/1.jpg"
       ],
-      "title": "Кримінальна справа В. Стуса",
+      "title": "Реп‘яхи",
+      "price": 100,
+      "status": "sell",
+      "pages": 128,
+      "author": "Сергій Колос Мартинюк",
+      "date": 2019
+    },
+    {
+      "photos": [
+        "assets/img/books/4/1.jpg"
+      ],
+      "title": "Побачити Париж",
+      "price": 150,
+      "status": "sell",
+      "pages": 140,
+      "author": "Таїсія Наконечна",
+      "date": 2023
+    },
+    {
+      "photos": [
+        "assets/img/books/5/1.jpg"
+      ],
+      "title": "Секс -Дар Божий (суперобкладинка+автограф)",
+      "price": 250,
+      "status": "sell",
+      "pages": 256,
+      "author": "Пані Лань",
+      "date": 2025
+    },
+    {
+      "photos": [
+        "assets/img/books/6/1.jpg"
+      ],
+      "title": "У його очах (кольоровий зріз)",
+      "price": 280,
+      "status": "sell",
+      "pages": 384,
+      "author": "Марі Даркблум",
+      "date": 2026
+    },
+    {
+      "photos": [
+        "assets/img/books/7/1.jpg"
+      ],
+      "title": "Академія Данбридж: Куди завгодно (кольоровий зріз)",
       "price": 300,
-      "status": "sell"
+      "status": "sell",
+      "pages": 464,
+      "author": "Сара Шпрінц",
+      "date": 2025
+    },
+    {
+      "photos": [
+        "assets/img/books/8/1.jpg"
+      ],
+      "title": "Паперова принцеса",
+      "price": 250,
+      "status": "sell",
+      "pages": 384,
+      "author": "Ерін Ватт",
+      "date": 2025
+    },
+    {
+      "photos": [
+        "assets/img/books/9/1.jpg"
+      ],
+      "title": "Зламаний принц",
+      "price": 250,
+      "status": "sell",
+      "pages": 384,
+      "author": "Ерін Ватт",
+      "date": 2025
+    },
+    {
+      "photos": [
+        "assets/img/books/10/1.jpg"
+      ],
+      "title": "Зуйнований палац",
+      "price": 250,
+      "status": "sell",
+      "pages": 416,
+      "author": "Ерін Ватт",
+      "date": 2025
+    },
+    {
+      "photos": [
+        "assets/img/books/11/1.jpg"
+      ],
+      "title": "Занепалий спадкоємець",
+      "price": 250,
+      "status": "sell",
+      "pages": 352,
+      "author": "Ерін Ватт",
+      "date": 2026
+    },
+    {
+      "photos": [
+        "assets/img/books/12/1.jpg",
+        "assets/img/books/12/2.jpg"
+      ],
+      "title": "Етнографічні групи українців Карпат",
+      "price": 250,
+      "status": "sell",
+      "pages": 376,
+      "date": 2020
+    },
+    {
+      "photos": [
+        "assets/img/books/13/1.jpg"
+      ],
+      "title": "Celestical 911",
+      "price": 250,
+      "status": "sell",
+      "pages": 212,
+      "author": "Robert B.Stone",
+      "date": 2024
+    },
+    {
+      "photos": [
+        "assets/img/books/14/1.jpg"
+      ],
+      "title": "Strangers",
+      "price": 250,
+      "status": "sell",
+      "pages": 336,
+      "author": "C.L.Taylor",
+      "date": 2020
+    },
+    {
+      "photos": [
+        "assets/img/books/15/1.jpg"
+      ],
+      "title": "Corsair",
+      "price": 150,
+      "status": "sell",
+      "pages": 535,
+      "author": "Clive Cussler",
+      "date": 2010
+    },
+    {
+      "photos": [
+        "assets/img/books/16/1.jpg"
+      ],
+      "title": "Interesting Ukraine Top 100",
+      "price": 250,
+      "status": "sell",
+      "pages": 104,
+      "date": 2019
+    },
+    {
+      "photos": [
+        "assets/img/books/17/1.jpg"
+      ],
+      "title": "The Picture of Dorian Gray",
+      "price": 150,
+      "status": "sell",
+      "pages": 236,
+      "author": "Oscar Wilde",
+      "date": 2016
+    },
+    {
+      "photos": [
+        "assets/img/books/18/1.jpg"
+      ],
+      "title": "Дівчина у потягу",
+      "price": 100,
+      "status": "sell",
+      "pages": 320,
+      "author": "Пола Гоукінз",
+      "date": 2016
     }
   ]
 }
