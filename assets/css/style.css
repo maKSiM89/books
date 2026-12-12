@@ -110,7 +110,11 @@ a { color: inherit; }
 .support__inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
 .jar-title { font-weight: 700; }
 .qr { margin: 0; justify-self: center; text-align: center; background: #fff; padding: 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow); }
-.qr__code svg { width: min(240px, 60vw); height: auto; display: block; }
+.qr__link { display: block; border-radius: 6px; }
+.qr__link img { width: min(240px, 60vw); height: auto; display: block; }
+.qr__link:focus-visible { outline: 3px solid var(--navy-dark, #0B4A85); outline-offset: 4px; }
+.card-pay { margin-top: 1rem; }
+.card-number { font-family: ui-monospace, Consolas, monospace; letter-spacing: .06em; user-select: all; white-space: nowrap; }
 .qr figcaption { font-size: .85rem; color: var(--muted); margin-top: .4rem; }
 
 /* Footer */

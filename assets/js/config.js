@@ -1,13 +1,21 @@
 // Налаштування сайту. Тут — усе, що можна міняти без правки коду.
 window.SITE_CONFIG = {
-  // Куди приходять замовлення (сервіс FormSubmit.co надсилає лист на цю пошту).
-  // ⚠️ Перше замовлення: FormSubmit надішле на цю пошту лист із кнопкою «Activate» — підтвердіть його.
-  ORDER_EMAIL: "maksim4uk@gmail.com",
-  ORDER_SUBJECT: "Книжковий Миколай (Ужгород)",
+  // Замовлення потрапляють у Google Form (відповіді → Google Таблиця).
+  // Лист про нові замовлення: форма → «Відповіді» → ⋮ → «Отримувати сповіщення».
+  // Форма має бути без обов'язкового входу в Google-акаунт.
+  GOOGLE_FORM: {
+    ID: "1FAIpQLSct9-b0btw8qbdeS7qw0RRImgSpwklsDfKq1OsEiQsh18m-TQ",
+    NAME: "entry.1941843121",
+    PHONE: "entry.1255011433",
+    BOOK: "entry.1608626145",
+  },
 
-  // Банка Monobank. ⚠️ ТЕСТОВЕ посилання — замініть на справжнє.
-  MONO_JAR_URL: "https://send.monobank.ua/jar/TEST000000",
+  // Банка Monobank (QR-код у assets/img/QR.png веде на це ж посилання).
+  MONO_JAR_URL: "https://send.monobank.ua/jar/5UWeDX5sfZ",
   MONO_JAR_TITLE: "Книжковий Миколай для закарпатських військових",
+
+  // Картка для переказу тим, хто не має Monobank (лише цифри або з пробілами).
+  CARD_NUMBER: "4874100033504526",
 
   // Валюта для цін
   CURRENCY: "грн",

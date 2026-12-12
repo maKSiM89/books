@@ -3,7 +3,6 @@
   const CFG = window.SITE_CONFIG || {};
   const $ = (s) => document.querySelector(s);
   const STATUS = { SALE: "sell", PENDING: "progress", SOLD: "sold" };
-  const RESERVED_KEY = "reservedBooks";
   const COVER_COLORS = [["#0B4A85", "#00A0E3"], ["#D23A2E", "#F08A3C"], ["#1E7F5C", "#5CC28F"], ["#5B3FA0", "#9B7BE0"]];
 
   let books = [];
@@ -126,23 +125,6 @@
     });
   }
 
-  // Після успішного замовлення книга стає «progress» (у цьому браузері; у books.json змінюється вручну)
-  function reserve(b) {
-    b.status = STATUS.PENDING;
-    try {
-      const saved = JSON.parse(localStorage.getItem(RESERVED_KEY) || "[]");
-      if (!saved.includes(b.title)) localStorage.setItem(RESERVED_KEY, JSON.stringify([...saved, b.title]));
-    } catch (e) { /* localStorage недоступний — не страшно */ }
-  }
-
-  function applyReserved(list) {
-    try {
-      const saved = JSON.parse(localStorage.getItem(RESERVED_KEY) || "[]");
-      list.forEach((b) => { if (b.status === STATUS.SALE && saved.includes(b.title)) b.status = STATUS.PENDING; });
-    } catch (e) { /* ignore */ }
-    return list;
-  }
-
   /* ---------- Покупка ---------- */
   const modal = $("#buy-modal");
 
@@ -167,24 +149,19 @@
     const btn = $("#buy-submit");
     btn.disabled = true; btn.textContent = "Надсилаємо…";
     try {
-      const r = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CFG.ORDER_EMAIL)}`, {
+      const F = CFG.GOOGLE_FORM;
+      // no-cors: відповідь Google прочитати не можна, помилку видно лише при збої мережі
+      await fetch(`https://docs.google.com/forms/d/e/${F.ID}/formResponse`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: CFG.ORDER_SUBJECT,
-          _captcha: "false",
-          _template: "table",
-          "Ім'я": name,
-          "Телефон": phone,
-          "Книга": current.title,
+        mode: "no-cors",
+        body: new URLSearchParams({
+          [F.NAME]: name,
+          [F.PHONE]: phone,
+          [F.BOOK]: current.title,
         }),
       });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok || data.success === "false" || data.success === false) throw new Error(data.message || "send");
-      reserve(current);
       modal.close();
-      render();
-      toast("Дякуємо! Замовлення надіслано — організатори вам зателефонують.");
+      toast("Дякуємо! Замовлення надіслано — ми вам зателефонуємо, щоб узгодити деталі.");
     } catch (err) {
       console.error("Order send failed:", err.message);
       $("#buy-error").textContent = "Не вдалося надіслати. Спробуйте ще раз за хвилину.";
@@ -197,12 +174,10 @@
   function renderQR() {
     const url = CFG.MONO_JAR_URL;
     $("#jar-link").href = url;
+    $("#qr-link").href = url;
     $("#jar-title").textContent = CFG.MONO_JAR_TITLE || "";
-    if (typeof qrcode !== "function") return;
-    const qr = qrcode(0, "M");
-    qr.addData(url);
-    qr.make();
-    $("#qr").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+    const card = String(CFG.CARD_NUMBER || "").replace(/\D/g, "");
+    $("#card-number").textContent = card.replace(/(.{4})/g, "$1 ").trim();
   }
 
   /* ---------- Меню ---------- */
@@ -227,7 +202,7 @@
     $("#buy-form").addEventListener("submit", submitBuy);
     $("#search").addEventListener("input", render);
     $("#sort").addEventListener("change", render);
-    books = applyReserved(await loadBooks());
+    books = await loadBooks();
     render();
   });
 })();
