@@ -7,17 +7,19 @@
 
 ## Структура
 ```
-index.html            — сторінка
-assets/css/style.css  — стилі (адаптив, слайдер)
-assets/js/config.js   — налаштування: пошта замовлень, банка Monobank
-assets/js/app.js      — каталог, слайдер фото, замовлення, QR
-assets/img/books/<N>/ — фото книг (JPG)
-data/books.json       — список книг (редагується вручну)
+src/index.html              — оболонка сторінки (мета-теги, шрифти)
+src/styles.css              — глобальні стилі (адаптив, слайдер)
+src/app/config.ts           — налаштування: форма замовлень, банка Monobank, картка
+src/app/*.ts                — компоненти (header, hero, catalog, book-card, photo-slider, buy-dialog, support, site-footer, toast)
+public/data/books.json      — список книг (редагується вручну)
+public/assets/img/books/<N>/ — фото книг (JPG)
+public/CNAME                — власний домен для GitHub Pages
+.github/workflows/deploy.yml — збірка й публікація на GitHub Pages
 ```
 
 ## Як додати книгу (вручну)
-1. Покладіть фото (JPG, до ~900 px завширшки) у `assets/img/books/<N>/`.
-2. Додайте запис у `data/books.json`:
+1. Покладіть фото (JPG, до ~900 px завширшки) у `public/assets/img/books/<N>/`.
+2. Додайте запис у `public/data/books.json`:
 ```json
 { "photos": ["assets/img/books/2/1.jpg", "assets/img/books/2/2.jpg"],
   "title": "Назва", "author": "Автор", "date": 2020, "pages": 200, "price": 150, "status": "sell" }
@@ -26,13 +28,20 @@ data/books.json       — список книг (редагується вруч
 
 ## Замовлення
 Форма «Придбати» (ім'я + телефон) надсилає замовлення (ім'я, телефон, книга) у Google Form; відповіді збираються в Google Таблиці.
-Ідентифікатори форми й полів — `GOOGLE_FORM` у `config.js`. Сповіщення на пошту вмикаються в самій формі.
+Ідентифікатори форми й полів — `GOOGLE_FORM` у `src/app/config.ts`. Сповіщення на пошту вмикаються в самій формі.
 Статус книги в `books.json` змінюється вручну.
 
-## Локальний перегляд
+## Розробка
 ```bash
-python3 -m http.server 8000   # → http://localhost:8000
+npm install
+npm start        # → http://localhost:4200
+npm test         # юніт-тести
+npm run build    # збірка в dist/books/browser
 ```
+
+## Публікація
+Push у `main` → GitHub Actions збирає й публікує на GitHub Pages.
+Одноразово: Settings → Pages → Source → **GitHub Actions**.
 
 ## Гілки
 - `develop` — розробка й тестування

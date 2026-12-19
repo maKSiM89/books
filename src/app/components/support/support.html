@@ -1,0 +1,21 @@
+  <!-- Підтримай ЗСУ -->
+  <section class="section support" id="support" aria-labelledby="support-title">
+    <div class="container support__inner">
+      <div>
+        <h2 id="support-title">Підтримай ЗСУ</h2>
+        <p>Не знайшли книгу, але хочете допомогти? Задонатьте напряму в банку акції — кожна гривня йде на потреби закарпатських військових.</p>
+        <p class="jar-title" id="jar-title">{{ jarTitle }}</p>
+        <a class="btn btn--mono" id="jar-link" [href]="jarUrl" target="_blank" rel="noopener">
+          Поповнити банку Monobank
+        </a>
+        <p class="small">Відскануйте QR-код камерою телефона або натисніть кнопку.</p>
+        <p class="card-pay">Без Monobank — переказ на картку: <strong id="card-number" class="card-number">{{ card }}</strong></p>
+      </div>
+      <figure class="qr">
+        <a id="qr-link" class="qr__link" [href]="jarUrl" target="_blank" rel="noopener">
+          <img src="assets/img/QR.png" width="240" height="240" alt="QR-код банки Monobank — натисніть, щоб відкрити банку" loading="lazy">
+        </a>
+        <figcaption>monobank · банка</figcaption>
+      </figure>
+    </div>
+  </section>
