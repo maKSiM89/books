@@ -1,0 +1,23 @@
+.header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92);
+  backdrop-filter: blur(8px); box-shadow: 0 1px 0 rgba(11,74,133,.08); }
+.header__inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.brand__name { font: 600 .8rem/1.05 var(--display); color: var(--navy); }
+.brand__name b { font-size: 1.05rem; color: var(--red); }
+.nav { display: flex; gap: 1.6rem; }
+.nav a { text-decoration: none; font-weight: 500; color: var(--navy); position: relative; padding: .3rem 0; }
+.nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: var(--red); transition: width .2s; }
+.nav a:hover::after { width: 100%; }
+.burger { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; padding: 10px; }
+.burger span { display: block; height: 3px; margin: 4px 0; background: var(--navy); border-radius: 2px; transition: .2s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 720px) {
+  .burger { display: block; }
+  .nav { position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,.08); max-height: 0; overflow: hidden; transition: max-height .25s; }
+  .nav.open { max-height: 240px; }
+  .nav a { padding: 1rem; border-top: 1px solid #EEF2F7; }
+}

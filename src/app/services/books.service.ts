@@ -1,6 +1,6 @@
 import { httpResource } from '@angular/common/http';
 import { computed, Injectable } from '@angular/core';
-import { Book } from './models';
+import { Book } from '../models';
 
 interface BooksFile {
   books?: Book[];

@@ -1,8 +1,8 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
-import { BooksService } from './books.service';
-import { BookCard } from './book-card';
-import { Book, STATUS } from './models';
-import { norm, num } from './util/format';
+import { BooksService } from '../../services/books.service';
+import { BookCard } from '../book-card/book-card';
+import { Book, STATUS } from '../../models';
+import { norm, num } from '../../util/format';
 
 type SortMode = 'default' | 'price-asc' | 'price-desc';
 /** `i` — індекс у масиві (ID книги, для кольору обкладинки). */
@@ -20,37 +20,8 @@ const COMPARATORS: Record<SortMode, ((a: Item, c: Item) => number) | null> = {
 @Component({
   selector: 'app-catalog',
   imports: [BookCard],
-  template: `
-    <section class="section" id="books" aria-labelledby="books-title">
-      <div class="container">
-        <div class="section__head">
-          <h2 id="books-title">Каталог книг</h2>
-          <div class="filters">
-            <input type="search" placeholder="Пошук за назвою…" aria-label="Пошук за назвою"
-              [value]="query()" (input)="onQuery($event)">
-            <select aria-label="Сортування" (change)="onSort($event)">
-              <option value="default">За замовчуванням</option>
-              <option value="price-asc">Спершу дешевші</option>
-              <option value="price-desc">Спершу дорожчі</option>
-            </select>
-          </div>
-        </div>
-        @if (svc.error()) {
-          <p class="notice">Не вдалося завантажити список книг. Оновіть сторінку або спробуйте пізніше.</p>
-        }
-        <div class="grid" aria-live="polite">
-          @if (svc.loading()) {
-            <div class="card card--skeleton"></div><div class="card card--skeleton"></div><div class="card card--skeleton"></div>
-          }
-          @for (it of list(); track it.i) {
-            <app-book-card [book]="it.b" [index]="it.i" (buy)="buy.emit(it.b)" />
-          }
-        </div>
-        @if (!svc.loading() && !svc.error() && list().length === 0) {
-          <p class="empty">Книг за цим запитом немає. Миколай уже шукає ще 📚</p>
-        }
-      </div>
-    </section>`,
+  templateUrl: './catalog.html',
+  styleUrl: './catalog.scss',
 })
 export class Catalog {
   protected readonly svc = inject(BooksService);

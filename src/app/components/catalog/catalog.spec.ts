@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Catalog } from './catalog';
-import { Book } from './models';
+import { Book } from '../../models';
 
 const BOOKS: Book[] = [
   { title: 'Бета', price: 200, status: 'sell' },

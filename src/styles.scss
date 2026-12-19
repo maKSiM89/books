@@ -1,0 +1,45 @@
+/* ===== Книжковий Миколай ===== */
+:root {
+  --navy: #0B4A85;
+  --navy-dark: #062F57;
+  --sky: #00A0E3;
+  --gold: #FFD24A;
+  --red: #D23A2E;
+  --ink: #12263A;
+  --muted: #5B6B7C;
+  --bg: #F5F8FC;
+  --card: #FFFFFF;
+  --radius: 16px;
+  --shadow: 0 6px 24px rgba(11, 74, 133, .10);
+  --font: "Rubik", system-ui, sans-serif;
+  --display: "Unbounded", "Rubik", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; font: 400 16px/1.6 var(--font); color: var(--ink); background: var(--bg); }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; margin: 0 0 .6em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--navy); }
+a { color: inherit; }
+.container { width: min(1180px, 100% - 2rem); margin-inline: auto; }
+.small { font-size: .85rem; color: var(--muted); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 100; background: #fff; padding: .5rem 1rem; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .8rem 1.4rem; border-radius: 999px; border: 2px solid transparent;
+  font: 500 1rem var(--font); text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.btn--gold { background: var(--gold); color: var(--navy-dark); box-shadow: 0 4px 0 #D9A91C; }
+.btn--ghost { border-color: rgba(255,255,255,.7); color: #fff; }
+.btn--ghost:hover { background: rgba(255,255,255,.12); }
+.btn--mono { background: #000; color: #fff; }
+.btn--block { width: 100%; }
+
+/* Sections */
+.section { padding: clamp(3rem, 7vw, 5rem) 0; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

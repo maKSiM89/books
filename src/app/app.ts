@@ -1,11 +1,11 @@
 import { Component, viewChild } from '@angular/core';
-import { Header } from './header';
-import { Hero } from './hero';
-import { Catalog } from './catalog';
-import { Support } from './support';
-import { SiteFooter } from './site-footer';
-import { BuyDialog } from './buy-dialog';
-import { Toast } from './toast';
+import { Header } from './components/header/header';
+import { Hero } from './components/hero/hero';
+import { Catalog } from './components/catalog/catalog';
+import { Support } from './components/support/support';
+import { SiteFooter } from './components/site-footer/site-footer';
+import { BuyDialog } from './components/buy-dialog/buy-dialog';
+import { Toast } from './components/toast/toast';
 
 @Component({
   selector: 'app-root',

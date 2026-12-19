@@ -8,33 +8,36 @@ disable-model-invocation: true
 
 The target layout comes from the guide's small-project example. It groups code by kind: components in one folder, services in another. The guide's medium and large layouts are not captured here. If the project outgrows this layout, ask the user for that part of the guide before inventing a structure.
 
-## Reference layout (from the guide)
+## Reference layout (current working tree)
 
 ```
 /src
 ├── app
 │   ├── components
+│   │   ├── book-card
+│   │   ├── buy-dialog
+│   │   ├── catalog
 │   │   ├── header
-│   │   ├── footer
-│   │   └── home
+│   │   ├── hero
+│   │   ├── photo-slider
+│   │   ├── site-footer
+│   │   ├── support
+│   │   └── toast
 │   ├── services
-│   │   └── api.service.ts
-│   ├── mocks
-│   ├── fakes
-│   ├── mocks
-│   ├── interfaces
-│   ├── enums
-│   ├── utils
-│   ├── types
-│   ├── any other type of folder you want to add
-│   ├── app.component.ts
-│   ├── app.module.ts
-│   └── app-routing.module.ts
-├── assets
-├── environments
+│   │   ├── books.service.ts
+│   │   └── toast.service.ts
+│   ├── util
+│   │   ├── format.ts
+│   │   ├── phone.spec.ts
+│   │   └── phone.ts
+│   ├── app.config.ts
+│   ├── app.html
+│   ├── app.ts
+│   ├── config.ts
+│   └── models.ts
 ├── main.ts
 ├── index.html
-└── styles.css
+└── styles.scss
 ```
 
 ## Adapting it to this repo
@@ -54,20 +57,17 @@ src
 │   │   └── <name>
 │   │       ├── <name>.ts
 │   │       ├── <name>.html
+│   │       ├── <name>.scss
 │   │       └── <name>.spec.ts
 │   ├── services          # books.service.ts, toast.service.ts
 │   ├── util              # pure helpers (phone.ts, format.ts) and their specs
 │   ├── models.ts
 │   ├── config.ts
 │   ├── app.ts / app.html / app.config.ts
-├── lib/firebase.ts       # the only place that calls initializeApp (CLAUDE.md)
-├── enums/status.ts       # status enums (CLAUDE.md)
 ├── main.ts
 ├── index.html
-└── styles.css
+└── styles.scss
 ```
-
-`src/lib/firebase.ts` and `src/enums/status.ts` are required by the project's CLAUDE.md. They sit beside `app/`, not inside it, so keep them at those exact paths.
 
 ## Rules
 

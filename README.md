@@ -5,44 +5,28 @@
 
 Вимоги проєкту: [REQUIREMENTS.md](REQUIREMENTS.md)
 
-## Структура
-```
-src/index.html              — оболонка сторінки (мета-теги, шрифти)
-src/styles.css              — глобальні стилі (адаптив, слайдер)
-src/app/config.ts           — налаштування: форма замовлень, банка Monobank, картка
-src/app/*.ts                — компоненти (header, hero, catalog, book-card, photo-slider, buy-dialog, support, site-footer, toast)
-public/data/books.json      — список книг (редагується вручну)
-public/assets/img/books/<N>/ — фото книг (JPG)
-public/CNAME                — власний домен для GitHub Pages
-.github/workflows/deploy.yml — збірка й публікація на GitHub Pages
-```
+## Commands
 
-## Як додати книгу (вручну)
-1. Покладіть фото (JPG, до ~900 px завширшки) у `public/assets/img/books/<N>/`.
-2. Додайте запис у `public/data/books.json`:
-```json
-{ "photos": ["assets/img/books/2/1.jpg", "assets/img/books/2/2.jpg"],
-  "title": "Назва", "author": "Автор", "date": 2020, "pages": 200, "price": 150, "status": "sell" }
-```
-`status`: `sell` (продаж) · `progress` (показується як «Заброньовано») · `sold` (ховається). `date` — рік випуску, `author` — автор.
-
-## Замовлення
-Форма «Придбати» (ім'я + телефон) надсилає замовлення (ім'я, телефон, книга) у Google Form; відповіді збираються в Google Таблиці.
-Ідентифікатори форми й полів — `GOOGLE_FORM` у `src/app/config.ts`. Сповіщення на пошту вмикаються в самій формі.
-Статус книги в `books.json` змінюється вручну.
-
-## Розробка
 ```bash
 npm install
-npm start        # → http://localhost:4200
-npm test         # юніт-тести
-npm run build    # збірка в dist/books/browser
+npm start                          # dev server at http://localhost:4200
+npm test                           # ng test (Vitest + jsdom)
+npm test -- --no-watch             # single run, as in CI
+npm test -- --include src/app/util/phone.spec.ts   # one spec file
+npm run build                      # production build → dist/books/browser
+npm run watch                      # development build with --watch
 ```
 
-## Публікація
-Push у `main` → GitHub Actions збирає й публікує на GitHub Pages.
-Одноразово: Settings → Pages → Source → **GitHub Actions**.
+There is no lint script. Formatting uses Prettier (`.prettierrc`, `.editorconfig`).
 
-## Гілки
-- `develop` — розробка й тестування
-- `main` — релізи, публікується на GitHub Pages
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`: `npm ci` → `npm test -- --no-watch` → `npm run build` → GitHub Pages. A failing test blocks the deploy. `public/CNAME` holds the custom domain. Pages must be set to Source: GitHub Actions.
+
+## Architecture
+
+This is a single-page Angular 22 app (standalone components, signals, no NgModules) for a charity book fair. The site is in Ukrainian; keep user-facing copy in Ukrainian.
+
+## Docs that are out of date
+
+- `.claude/skills/angular-project-structure/SKILL.md` describes a target layout that includes `src/lib/` and `src/enums/`. Check the actual tree before following it.

@@ -2,28 +2,8 @@ import { Component, computed, input, signal } from '@angular/core';
 
 @Component({
   selector: 'app-photo-slider',
-  template: `
-    <div class="slider">
-      <div class="slider__viewport" (touchstart)="onStart($event)" (touchend)="onEnd($event)">
-        <div class="slider__track" [style.transform]="'translateX(-' + idx() * 100 + '%)'">
-          @for (p of photos(); track $index) {
-            <img [src]="p" [alt]="title() + ' — фото ' + ($index + 1)" [attr.loading]="$index ? 'lazy' : null">
-          }
-        </div>
-      </div>
-      @if (photos().length > 1) {
-        <div class="slider__bar">
-          <button type="button" class="slider__btn" aria-label="Попереднє фото" (click)="go(idx() - 1)">‹</button>
-          <div class="slider__dots">
-            @for (p of photos(); track $index) {
-              <button type="button" class="slider__dot" [class.is-active]="$index === idx()"
-                [attr.aria-label]="'Фото ' + ($index + 1)" (click)="go($index)"></button>
-            }
-          </div>
-          <button type="button" class="slider__btn" aria-label="Наступне фото" (click)="go(idx() + 1)">›</button>
-        </div>
-      }
-    </div>`,
+  templateUrl: './photo-slider.html',
+  styleUrl: './photo-slider.scss',
 })
 export class PhotoSlider {
   readonly photos = input.required<string[]>();

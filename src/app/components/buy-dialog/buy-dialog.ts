@@ -1,30 +1,16 @@
 import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { form, FormField, submit, validate } from '@angular/forms/signals';
-import { Book } from './models';
-import { SITE_CONFIG } from './config';
-import { num } from './util/format';
-import { normalizePhone } from './util/phone';
-import { ToastService } from './toast.service';
+import { Book } from '../../models';
+import { SITE_CONFIG } from '../../config';
+import { num } from '../../util/format';
+import { normalizePhone } from '../../util/phone';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-buy-dialog',
   imports: [FormField],
-  template: `
-    <dialog class="modal" #dlg aria-labelledby="buy-title">
-      <form class="modal__box" novalidate (submit)="onSubmit($event)">
-        <button type="button" class="modal__close" aria-label="Закрити" (click)="dlg.close()">×</button>
-        <h3 id="buy-title">Придбати книгу</h3>
-        <p class="modal__book">{{ label() }}</p>
-        <label for="name">Ваше ім'я</label>
-        <input id="name" #nameInput type="text" autocomplete="name" placeholder="Ім'я" [formField]="orderForm.name">
-        <label for="phone">Ваш номер телефону</label>
-        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 XX XXX XX XX"
-          [formField]="orderForm.phone">
-        <p class="error" role="alert">{{ error() }}</p>
-        <p class="small">Організатори зателефонують, щоб домовитися про оплату та передачу книги. Ваші дані бачать лише організатори.</p>
-        <button type="submit" class="btn btn--gold btn--block" [disabled]="sending()">{{ sending() ? 'Надсилаємо…' : 'Замовити' }}</button>
-      </form>
-    </dialog>`,
+  templateUrl: './buy-dialog.html',
+  styleUrl: './buy-dialog.scss',
 })
 export class BuyDialog {
   private readonly dlg = viewChild.required<ElementRef<HTMLDialogElement>>('dlg');
