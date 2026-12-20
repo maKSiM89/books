@@ -1,0 +1,22 @@
+<main>
+  <form class="panel" novalidate (submit)="onSubmit($event)">
+    <h1>Вхід для адміністратора</h1>
+    <label class="field">
+      Email
+      <input type="email" autocomplete="username" [formField]="loginForm.email">
+    </label>
+    @if (loginForm.email().touched() && loginForm.email().invalid()) {
+      <p class="error">{{ loginForm.email().errors()[0].message }}</p>
+    }
+    <label class="field">
+      Пароль
+      <input type="password" autocomplete="current-password" [formField]="loginForm.password">
+    </label>
+    @if (loginForm.password().touched() && loginForm.password().invalid()) {
+      <p class="error">{{ loginForm.password().errors()[0].message }}</p>
+    }
+    <p class="error" role="alert">{{ error() }}</p>
+    <button type="submit" class="btn btn--gold btn--block" [disabled]="sending()">{{ sending() ? 'Входимо…' : 'Увійти' }}</button>
+    <a routerLink="/">← До магазину</a>
+  </form>
+</main>

@@ -19,3 +19,13 @@ export const SITE_CONFIG = {
 
   CURRENCY: 'грн',
 };
+
+// ===== FIREBASE  =====
+export const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBsru_uuMlwC_wu-9OXir8wFDnp0Jtrlp0",
+  authDomain: "books-rpzv.firebaseapp.com",
+  projectId: "books-rpzv",
+  storageBucket: "books-rpzv.firebasestorage.app",
+  messagingSenderId: "187016635634",
+  appId: "1:187016635634:web:919e0e79caad585014dc6b"
+};

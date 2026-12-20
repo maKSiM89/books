@@ -1,0 +1,14 @@
+<dialog #dlg aria-labelledby="dialog-title" (cancel)="onCancel($event)">
+  @if (dialog.data(); as data) {
+    <h2 id="dialog-title">{{ data.title }}</h2>
+    <p>{{ data.message }}</p>
+    <div class="actions">
+      @if (data.confirmLabel) {
+        <button type="button" class="btn btn--line" (click)="dialog.close(false)">Скасувати</button>
+        <button type="button" class="btn btn--danger" (click)="dialog.close(true)">{{ data.confirmLabel }}</button>
+      } @else {
+        <button type="button" class="btn btn--gold" (click)="dialog.close(true)">Гаразд</button>
+      }
+    </div>
+  }
+</dialog>

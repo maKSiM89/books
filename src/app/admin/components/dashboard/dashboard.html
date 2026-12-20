@@ -1,0 +1,56 @@
+<header>
+  <div class="container bar">
+    <strong>Адмін-панель</strong>
+    <span class="who">{{ auth.email() }}</span>
+    <a routerLink="/">До магазину</a>
+    <button type="button" class="btn btn--line logout" [disabled]="busy()" (click)="logout()">Вийти</button>
+  </div>
+</header>
+
+<main class="container">
+  @if (editing(); as edit) {
+    <app-book-form [book]="edit.book" (closed)="editing.set(null)" />
+  } @else {
+    <div class="head">
+      <div>
+        <h1>Книги</h1>
+        <p class="small">Додайте нову книгу або змініть наявну. Коли книгу продано — видаліть її.</p>
+      </div>
+      <button type="button" class="btn btn--gold add" [disabled]="busy() || svc.status() !== 'ready'" (click)="editing.set({})">+ Додати книгу</button>
+    </div>
+
+    @switch (svc.status()) {
+      @case ('loading') { <p>Завантаження…</p> }
+      @case ('error') {
+        <p>Не вдалося завантажити книги.</p>
+        <button type="button" class="btn btn--line retry" (click)="load()">Повторити</button>
+      }
+      @default {
+        @if (!books().length) {
+          <div class="panel">
+            <p>Поки що немає жодної книги. Можна перенести книги, які вже є на сайті.</p>
+            <button type="button" class="btn btn--line import" [disabled]="busy()" (click)="importBooks()">
+              {{ busy() ? 'Зачекайте…' : 'Імпортувати наявні книги' }}
+            </button>
+          </div>
+        }
+        <ul>
+          @for (book of books(); track book.id) {
+            <li class="panel">
+              <img [src]="book.photos?.[0]" alt="">
+              <div class="info">
+                <b>{{ book.title }}</b>
+                @if (book.author) { <span class="small">{{ book.author }}</span> }
+                <span>{{ book.price }} {{ currency }} · {{ labels[status(book)] }}</span>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn btn--line edit" [disabled]="busy()" (click)="editing.set({ book })">Редагувати</button>
+                <button type="button" class="btn btn--danger delete" [disabled]="busy()" (click)="remove(book)">Видалити</button>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+</main>

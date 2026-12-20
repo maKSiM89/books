@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - run: npm test -- --no-watch
       - run: npm run build
+      # GitHub Pages віддає 404.html на невідомі шляхи — так /admin відкривається напряму.
+      - run: cp dist/books/browser/index.html dist/books/browser/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/books/browser

@@ -1,0 +1,61 @@
+@let f = bookForm;
+<form class="panel" novalidate (submit)="onSubmit($event)">
+  <h1>{{ book() ? 'Редагувати книгу' : 'Нова книга' }}</h1>
+  <p class="small">Поля з * обов'язкові.</p>
+
+  <div class="field">
+    <label class="field">Назва * <input type="text" [formField]="f.title"></label>
+    @if (f.title().touched() && f.title().invalid()) { <p class="error">{{ f.title().errors()[0].message }}</p> }
+  </div>
+  <div class="row">
+    <div class="field">
+      <label class="field">Ціна, грн * <input type="text" inputmode="decimal" [formField]="f.price"></label>
+      @if (f.price().touched() && f.price().invalid()) { <p class="error">{{ f.price().errors()[0].message }}</p> }
+    </div>
+    <div class="field">
+      <label class="field">Статус *
+        <select [formField]="f.status">
+          @for (s of statuses; track s[0]) { <option [value]="s[0]">{{ s[1] }}</option> }
+        </select>
+      </label>
+      @if (f.status().touched() && f.status().invalid()) { <p class="error">{{ f.status().errors()[0].message }}</p> }
+    </div>
+  </div>
+  <div class="field">
+    <label class="field">Автор <input type="text" [formField]="f.author"></label>
+    @if (f.author().touched() && f.author().invalid()) { <p class="error">{{ f.author().errors()[0].message }}</p> }
+  </div>
+  <div class="row">
+    <div class="field">
+      <label class="field">Рік випуску <input type="text" [formField]="f.date"></label>
+      @if (f.date().touched() && f.date().invalid()) { <p class="error">{{ f.date().errors()[0].message }}</p> }
+    </div>
+    <div class="field">
+      <label class="field">Кількість сторінок <input type="text" inputmode="numeric" [formField]="f.pages"></label>
+      @if (f.pages().touched() && f.pages().invalid()) { <p class="error">{{ f.pages().errors()[0].message }}</p> }
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="field">Фото * (до {{ maxPhotos }})
+      <input type="file" accept="image/*" multiple [disabled]="processing() || saving()" (change)="addPhotos($event)">
+    </label>
+    <div class="photos">
+      @for (photo of photos(); track $index) {
+        <figure>
+          <img [src]="photo" [alt]="'Фото ' + ($index + 1)">
+          <button type="button" class="remove" [attr.aria-label]="'Прибрати фото ' + ($index + 1)"
+            [disabled]="saving()" (click)="removePhoto($index)">×</button>
+        </figure>
+      }
+    </div>
+    @if (processing()) { <p class="small">Обробляємо фото…</p> }
+    <p class="error" role="alert">{{ photoError() }}</p>
+    @if (noPhotos()) { <p class="error">Додайте хоча б одне фото.</p> }
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn btn--gold" [disabled]="saving() || processing()">{{ saving() ? 'Зберігаємо…' : 'Зберегти' }}</button>
+    <button type="button" class="btn btn--line cancel" [disabled]="saving()" (click)="closed.emit()">Скасувати</button>
+  </div>
+</form>

@@ -3,6 +3,9 @@ export const STATUS = { SALE: 'sell', PENDING: 'progress', SOLD: 'sold' } as con
 export type BookStatus = (typeof STATUS)[keyof typeof STATUS];
 
 export interface Book {
+  /** ID документа та час створення — лише для книг із Firestore. */
+  id?: string;
+  createdAt?: number;
   photos?: string[];
   title: string;
   author?: string;

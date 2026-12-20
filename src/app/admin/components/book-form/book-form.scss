@@ -1,0 +1,8 @@
+form { display: grid; gap: 1rem; max-width: 640px; margin-inline: auto; }
+h1 { font-size: 1.4rem; color: var(--navy); margin: 0; }
+p { margin: 0; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.photos { display: flex; flex-wrap: wrap; gap: .75rem; }
+figure { margin: 0; position: relative; }
+img { width: 96px; height: 128px; object-fit: cover; border-radius: 8px; }
+.remove { position: absolute; top: 2px; right: 2px; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: var(--red); color: #fff; font-size: 1.2rem; cursor: pointer; }
