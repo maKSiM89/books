@@ -1,5 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { ADMIN_USER, fakeAuth, fakeDb, firebaseProviders } from '../../testing/fake-firebase';
+import { ADMIN_USER } from '../../constants/admin-user.const';
+import { fakeAuth } from '../../testing/fake-auth.fake';
+import { fakeDb } from '../../testing/fake-db.fake';
+import { firebaseProviders } from '../../testing/firebase-providers.fake';
 import { AuthService, loginError } from './auth.service';
 
 function setup(signedIn = false) {
@@ -10,43 +13,102 @@ function setup(signedIn = false) {
 }
 
 describe('AuthService', () => {
-  it('signs in and checks admins/{uid}', async () => {
-    const { db, auth, service } = setup();
+  it('should sign in with the given credentials', async () => {
+    const { auth, service } = setup();
+
     await service.login('a@b.c', 'secret');
+
     expect(auth.signInWithEmailAndPassword).toHaveBeenCalledWith(auth.auth, 'a@b.c', 'secret');
-    expect(db.doc).toHaveBeenCalledWith('DB', 'admins', ADMIN_USER.uid);
-    expect(db.getDoc).toHaveBeenCalledWith('admins/u1');
+  });
+
+  it('should check the admins document of the signed-in user and expose the email', async () => {
+    const { db, service } = setup();
+
+    await service.login('a@b.c', 'secret');
+
+    expect(db.getDoc).toHaveBeenCalledWith(`admins/${ADMIN_USER.uid}`);
     expect(service.email()).toBe(ADMIN_USER.email);
   });
 
-  it('signs out a user without the admin document', async () => {
+  it('should sign out and reject a user without the admin document', async () => {
     const { db, auth, service } = setup();
     db.getDoc.mockResolvedValue({ exists: () => false });
-    await expect(service.login('a@b.c', 'x')).rejects.toThrow('не є адміністратором');
+
+    const login = service.login('a@b.c', 'x');
+
+    await expect(login).rejects.toThrow('не є адміністратором');
     expect(auth.signOut).toHaveBeenCalledWith(auth.auth);
     expect(service.email()).toBe('');
   });
 
-  it('signs out and rethrows when the admin check fails', async () => {
+  it('should sign out and rethrow when the admin check fails', async () => {
     const { db, auth, service } = setup(true);
     db.getDoc.mockRejectedValue(new Error('offline'));
-    await expect(service.restore()).rejects.toThrow('offline');
+
+    const restore = service.restore();
+
+    await expect(restore).rejects.toThrow('offline');
     expect(auth.signOut).toHaveBeenCalled();
   });
 
-  it('restores only an existing session', async () => {
+  it('should report false when there is no saved session', async () => {
     const { auth, service } = setup();
-    expect(await service.restore()).toBe(false);
-    auth.auth.currentUser = { uid: 'u2', email: null };
-    expect(await service.restore()).toBe(true);
+
+    const restored = await service.restore();
+
+    expect(restored).toBe(false);
     expect(auth.auth.authStateReady).toHaveBeenCalled();
+  });
+
+  it('should restore a saved admin session', async () => {
+    const { service } = setup(true);
+
+    const restored = await service.restore();
+
+    expect(restored).toBe(true);
+    expect(service.email()).toBe(ADMIN_USER.email);
+  });
+
+  it('should use an empty email for a user without one', async () => {
+    const { auth, service } = setup();
+    auth.auth.currentUser = { uid: 'u2', email: null };
+
+    await service.restore();
+
     expect(service.email()).toBe('');
   });
 
-  it('translates known login errors and passes others through', () => {
-    expect(loginError({ code: 'auth/invalid-credential' })).toBe('Неправильний email або пароль.');
-    expect(loginError({ code: 'auth/too-many-requests' })).toContain('Забагато');
-    expect(loginError(new Error('other'))).toBe('other');
-    expect(loginError(null)).toBe('null');
+  it('should sign out and clear the email on logout', async () => {
+    const { auth, service } = setup(true);
+    await service.restore();
+
+    await service.logout();
+
+    expect(auth.signOut).toHaveBeenCalledWith(auth.auth);
+    expect(service.email()).toBe('');
+  });
+
+  it('should translate a wrong-credentials error code', () => {
+    const message = loginError({ code: 'auth/invalid-credential' });
+
+    expect(message).toBe('Неправильний email або пароль.');
+  });
+
+  it('should translate the too-many-attempts error code', () => {
+    const message = loginError({ code: 'auth/too-many-requests' });
+
+    expect(message).toContain('Забагато');
+  });
+
+  it('should pass an unknown error through its message', () => {
+    const message = loginError(new Error('other'));
+
+    expect(message).toBe('other');
+  });
+
+  it('should stringify a null error', () => {
+    const message = loginError(null);
+
+    expect(message).toBe('null');
   });
 });

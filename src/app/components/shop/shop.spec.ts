@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { click, polyfillDialog } from '../../testing/dom';
-import { fakeDb, firebaseProviders } from '../../testing/fake-firebase';
+import { fakeDb } from '../../testing/fake-db.fake';
+import { firebaseProviders } from '../../testing/firebase-providers.fake';
 import { Shop } from './shop';
 
 describe('Shop', () => {

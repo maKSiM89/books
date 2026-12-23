@@ -1,3 +1,11 @@
+# General
+
+Do:
+- If you see that the prompt is too generous please let me know to rebuild the intention with ask for more consize answer or a smaller scope.
+
+Do not:
+
+
 # Secrets
 
 #Credential values must never be written inline to .mcp.json

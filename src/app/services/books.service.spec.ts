@@ -1,7 +1,8 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { fakeDb, firebaseProviders } from '../testing/fake-firebase';
+import { fakeDb } from '../testing/fake-db.fake';
+import { firebaseProviders } from '../testing/firebase-providers.fake';
 import { BooksService } from './books.service';
 
 const settle = () => TestBed.inject(ApplicationRef).whenStable();

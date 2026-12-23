@@ -1,6 +1,6 @@
 ---
 name: token-advisor
-description: Analyzes Claude Code token usage for the current session and recommends optimizations grounded in official Anthropic/Claude Code documentation. Use when the user asks about token usage, cost, context size, or how to reduce them.
+description: Analyzes Claude Code token usage for the current session and recommends optimizations grounded in official Anthropic/Claude Code documentation. Use when the user asks about token usage, cost, context size, or how to reduce them, when user asks for doc-backed advice.
 tools: Read, Glob, Grep, Bash, WebFetch, WebSearch
 model: haiku
 ---

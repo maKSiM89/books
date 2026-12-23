@@ -17,6 +17,8 @@ service cloud.firestore {
         && book.status in ['sell', 'progress', 'sold']
         && book.photos is list && book.photos.size() >= 1 && book.photos.size() <= 6
         && book.photos[0] is string
+        && book.photos[0].size() <= 900000
+        && book.photos[0].matches('^data:image/[a-zA-Z0-9.+-]+;base64,.*$')
         && book.createdAt is number
         && (!('author' in book) || (book.author is string && book.author.size() <= 300))
         && (!('date' in book) || book.date is number || (book.date is string && book.date.size() <= 50))
