@@ -1,12 +1,9 @@
 import { httpResource } from '@angular/common/http';
 import { computed, inject, Injectable, Resource, resource } from '@angular/core';
-import { FIREBASE_ENABLED } from '../firebase/tokens';
-import { Book } from '../models';
+import { FIREBASE_ENABLED } from './firebase/tokens';
+import { Book } from '../interfaces/book';
+import { BooksFile } from '../interfaces/books-file';
 import { BooksRepository } from './books.repository';
-
-interface BooksFile {
-  books?: Book[];
-}
 
 @Injectable({ providedIn: 'root' })
 export class BooksService {

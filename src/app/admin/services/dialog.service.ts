@@ -1,11 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-
-export interface DialogData {
-  title: string;
-  message: string;
-  /** Якщо задано — це запит підтвердження з кнопкою «Скасувати». */
-  confirmLabel?: string;
-}
+import { DialogData } from '../../interfaces/dialog-data';
 
 @Injectable({ providedIn: 'root' })
 export class DialogService {

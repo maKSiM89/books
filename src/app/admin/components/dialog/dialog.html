@@ -5,7 +5,9 @@
     <div class="actions">
       @if (data.confirmLabel) {
         <button type="button" class="btn btn--line" (click)="dialog.close(false)">Скасувати</button>
-        <button type="button" class="btn btn--danger" (click)="dialog.close(true)">{{ data.confirmLabel }}</button>
+        <button type="button" class="btn btn--danger" (click)="dialog.close(true)">
+          {{ data.confirmLabel }}
+        </button>
       } @else {
         <button type="button" class="btn btn--gold" (click)="dialog.close(true)">Гаразд</button>
       }

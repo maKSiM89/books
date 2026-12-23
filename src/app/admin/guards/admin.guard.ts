@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { FIREBASE_ENABLED } from '../../firebase/tokens';
+import { FIREBASE_ENABLED } from '../../services/firebase/tokens';
 import { AuthService } from '../services/auth.service';
 import { DialogService } from '../services/dialog.service';
 import { reason } from '../util/reason';

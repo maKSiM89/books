@@ -18,7 +18,9 @@ describe('Shop', () => {
   it('shows Firestore books and opens the order dialog for the chosen one', async () => {
     polyfillDialog();
     TestBed.configureTestingModule({
-      providers: firebaseProviders(fakeDb([{ id: '1', title: 'Кобзар', price: 100, status: 'sell' }])),
+      providers: firebaseProviders(
+        fakeDb([{ id: '1', title: 'Кобзар', price: 100, status: 'sell' }]),
+      ),
     });
     const fixture = TestBed.createComponent(Shop);
     await fixture.whenStable();

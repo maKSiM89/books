@@ -1,17 +1,14 @@
 import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { form, FormField, maxLength, submit, validate } from '@angular/forms/signals';
-import { Book, BookStatus, STATUS } from '../../../models';
+import { Book } from '../../../interfaces/book';
 import { num } from '../../../util/format';
 import { AdminBooksService } from '../../services/admin-books.service';
 import { DialogService } from '../../services/dialog.service';
 import { reason } from '../../util/reason';
 import { MAX_PHOTOS, MAX_PHOTOS_CHARS, resizeImage } from '../../util/resize-image';
-
-export const STATUS_LABELS: Record<BookStatus, string> = {
-  [STATUS.SALE]: 'Продаж',
-  [STATUS.PENDING]: 'В обробці',
-  [STATUS.SOLD]: 'Сплачено',
-};
+import { BookStatus } from '../../../types/book-status.type';
+import { STATUS } from '../../../enum/book-status.enum';
+import { STATUS_LABELS } from '../../../constants/book-status-labels.const';
 
 @Component({
   selector: 'app-book-form',
@@ -43,20 +40,24 @@ export class BookForm {
   });
   protected readonly bookForm = form(this.model, (p) => {
     validate(p.title, ({ value }) =>
-      value().trim() ? undefined : { kind: 'required', message: 'Введіть назву книги.' });
+      value().trim() ? undefined : { kind: 'required', message: 'Введіть назву книги.' },
+    );
     maxLength(p.title, 300, { message: 'Назва — не довше 300 символів.' });
     validate(p.price, ({ value }) =>
       /^\s*\d+([.,]\d+)?\s*$/.test(value()) && num(value()) > 0
         ? undefined
-        : { kind: 'price', message: 'Введіть ціну — число, більше за нуль.' });
+        : { kind: 'price', message: 'Введіть ціну — число, більше за нуль.' },
+    );
     validate(p.status, ({ value }) =>
-      value() ? undefined : { kind: 'required', message: 'Оберіть статус.' });
+      value() ? undefined : { kind: 'required', message: 'Оберіть статус.' },
+    );
     maxLength(p.author, 300, { message: 'Автор — не довше 300 символів.' });
     maxLength(p.date, 50, { message: 'Рік — не довше 50 символів.' });
     validate(p.pages, ({ value }) =>
       /^\s*([1-9]\d*)?\s*$/.test(value())
         ? undefined
-        : { kind: 'pages', message: 'Кількість сторінок — ціле число.' });
+        : { kind: 'pages', message: 'Кількість сторінок — ціле число.' },
+    );
   });
 
   protected readonly photos = linkedSignal(() => [...(this.book()?.photos ?? [])]);
@@ -85,7 +86,9 @@ export class BookForm {
         continue;
       }
       if (this.photos().join('').length + url.length > MAX_PHOTOS_CHARS) {
-        this.photoError.set('Фото займають забагато місця. Приберіть одне з фото або виберіть менше.');
+        this.photoError.set(
+          'Фото займають забагато місця. Приберіть одне з фото або виберіть менше.',
+        );
         break;
       }
       this.photos.update((list) => [...list, url]);
@@ -109,11 +112,18 @@ export class BookForm {
         await this.books.save({
           id: this.book()?.id,
           createdAt: this.book()?.createdAt,
-          title, price, author, date, pages,
+          title,
+          price,
+          author,
+          date,
+          pages,
           status: status as BookStatus,
           photos: this.photos(),
         });
-        void this.dialog.alert(this.book() ? 'Зміни збережено' : 'Книгу додано', `«${title.trim()}»`);
+        void this.dialog.alert(
+          this.book() ? 'Зміни збережено' : 'Книгу додано',
+          `«${title.trim()}»`,
+        );
         this.closed.emit();
       } catch (err) {
         void this.dialog.alert('Не вдалося зберегти книгу', reason(err));

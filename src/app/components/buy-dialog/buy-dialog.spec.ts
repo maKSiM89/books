@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { polyfillDialog } from '../../testing/dom';
 import { BuyDialog } from './buy-dialog';
 
 describe('BuyDialog', () => {
@@ -7,7 +8,7 @@ describe('BuyDialog', () => {
     const fixture = TestBed.createComponent(BuyDialog);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
-    HTMLDialogElement.prototype.showModal ??= function () {};
+    polyfillDialog();
     fixture.componentInstance.open({ title: 'Книга', price: 100 });
     const set = (id: string, v: string) => {
       const i = el.querySelector('#' + id) as HTMLInputElement;

@@ -1,6 +1,6 @@
 import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { form, FormField, submit, validate } from '@angular/forms/signals';
-import { Book } from '../../models';
+import { Book } from '../../interfaces/book';
 import { SITE_CONFIG } from '../../config';
 import { num } from '../../util/format';
 import { normalizePhone } from '../../util/phone';
@@ -36,7 +36,9 @@ export class BuyDialog {
 
   /** Перша помилка валідації (після спроби відправки) або помилка мережі. */
   protected readonly error = computed(() => {
-    const invalid = [this.orderForm.name(), this.orderForm.phone()].find((f) => f.touched() && f.invalid());
+    const invalid = [this.orderForm.name(), this.orderForm.phone()].find(
+      (f) => f.touched() && f.invalid(),
+    );
     return invalid?.errors()[0]?.message ?? this.sendError();
   });
 
@@ -69,7 +71,9 @@ export class BuyDialog {
           }),
         });
         this.dlg().nativeElement.close();
-        this.toast.show('Дякуємо! Замовлення надіслано — ми вам зателефонуємо, щоб узгодити деталі.');
+        this.toast.show(
+          'Дякуємо! Замовлення надіслано — ми вам зателефонуємо, щоб узгодити деталі.',
+        );
       } catch {
         this.sendError.set('Не вдалося надіслати. Спробуйте ще раз за хвилину.');
       } finally {

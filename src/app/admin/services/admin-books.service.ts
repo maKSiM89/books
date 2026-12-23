@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { DB_SDK } from '../../firebase/tokens';
-import { Book } from '../../models';
+import { DB_SDK } from '../../services/firebase/tokens';
+import { Book } from '../../interfaces/book';
 import { BooksRepository } from '../../services/books.repository';
 import { toBookDoc } from '../util/book-doc';
 
@@ -56,7 +56,9 @@ export class AdminBooksService {
     const { db, collection, doc, writeBatch } = await this.sdk();
     const batch = writeBatch(db);
     const start = Date.now();
-    file.books.forEach((book, i) => batch.set(doc(collection(db, 'books')), toBookDoc(book, start + i)));
+    file.books.forEach((book, i) =>
+      batch.set(doc(collection(db, 'books')), toBookDoc(book, start + i)),
+    );
     await batch.commit();
     await this.load();
   }

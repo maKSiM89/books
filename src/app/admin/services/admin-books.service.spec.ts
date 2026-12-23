@@ -1,15 +1,28 @@
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { Book } from '../../models';
+import { Book } from '../../interfaces/book';
 import { fakeDb, firebaseProviders } from '../../testing/fake-firebase';
 import { AdminBooksService } from './admin-books.service';
 
-const OLD: Book = { id: 'a', title: 'Стара', price: 1, status: 'sell', photos: ['p'], createdAt: 5 };
+const OLD: Book = {
+  id: 'a',
+  title: 'Стара',
+  price: 1,
+  status: 'sell',
+  photos: ['p'],
+  createdAt: 5,
+};
 
 function setup(books: Book[] = []) {
   const db = fakeDb(books);
-  TestBed.configureTestingModule({ providers: [...firebaseProviders(db), provideHttpClientTesting()] });
-  return { db, service: TestBed.inject(AdminBooksService), http: TestBed.inject(HttpTestingController) };
+  TestBed.configureTestingModule({
+    providers: [...firebaseProviders(db), provideHttpClientTesting()],
+  });
+  return {
+    db,
+    service: TestBed.inject(AdminBooksService),
+    http: TestBed.inject(HttpTestingController),
+  };
 }
 
 describe('AdminBooksService', () => {
@@ -69,8 +82,14 @@ describe('AdminBooksService', () => {
     });
     await done;
     expect(db.batch.set.mock.calls).toEqual([
-      ['books/auto', { title: 'Перша', price: 1, status: 'sell', photos: ['assets/1.jpg'], createdAt: 100 }],
-      ['books/auto', { title: 'Друга', price: 2, status: 'sell', photos: ['assets/2.jpg'], createdAt: 101 }],
+      [
+        'books/auto',
+        { title: 'Перша', price: 1, status: 'sell', photos: ['assets/1.jpg'], createdAt: 100 },
+      ],
+      [
+        'books/auto',
+        { title: 'Друга', price: 2, status: 'sell', photos: ['assets/2.jpg'], createdAt: 101 },
+      ],
     ]);
     expect(db.batch.commit).toHaveBeenCalledOnce();
     expect(db.getDocs).toHaveBeenCalledTimes(2);

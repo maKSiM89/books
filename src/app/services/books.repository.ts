@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { DB_SDK } from '../firebase/tokens';
-import { Book } from '../models';
+import { DB_SDK } from './firebase/tokens';
+import { Book } from '../interfaces/book';
 
 /** Читання книг із Firestore (спільне для магазину й адмінки). */
 @Injectable({ providedIn: 'root' })

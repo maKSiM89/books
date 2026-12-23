@@ -3,21 +3,37 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../app.routes';
-import { Book } from '../models';
+import { Book } from '../interfaces/book';
 import { click, fakeImaging, polyfillDialog, submitForm, type } from '../testing/dom';
 import { fakeAuth, fakeDb, firebaseProviders } from '../testing/fake-firebase';
 
 const BOOKS: Book[] = [
-  { id: 'a', title: 'Перша', price: 100, status: 'sell', photos: ['p1'], createdAt: 1 },
-  { id: 'b', title: 'Друга', price: 200, photos: ['p2'], createdAt: 2, author: 'Автор', date: 2020, pages: 10 },
+  { id: 'a', title: 'Перша', price: 100, status: BookStatus.Sell, photos: ['p1'], createdAt: 1 },
+  {
+    id: 'b',
+    title: 'Друга',
+    price: 200,
+    photos: ['p2'],
+    createdAt: 2,
+    author: 'Автор',
+    date: 2020,
+    pages: 10,
+  },
 ];
 
 const TITLE = 'app-book-form input[type=text]';
 const PRICE = 'input[inputmode=decimal]';
 
-async function open(url = '/admin', { db = fakeDb(BOOKS), auth = fakeAuth(true), enabled = true } = {}) {
+async function open(
+  url = '/admin',
+  { db = fakeDb(BOOKS), auth = fakeAuth(true), enabled = true } = {},
+) {
   TestBed.configureTestingModule({
-    providers: [provideRouter(routes), provideHttpClientTesting(), ...firebaseProviders(db, auth, enabled)],
+    providers: [
+      provideRouter(routes),
+      provideHttpClientTesting(),
+      ...firebaseProviders(db, auth, enabled),
+    ],
   });
   const harness = await RouterTestingHarness.create();
   await harness.navigateByUrl(url);
@@ -27,7 +43,8 @@ async function open(url = '/admin', { db = fakeDb(BOOKS), auth = fakeAuth(true),
     harness.detectChanges();
   };
   await settle();
-  const all = (selector: string) => [...el.querySelectorAll(selector)].map((n) => n.textContent!.trim());
+  const all = (selector: string) =>
+    [...el.querySelectorAll(selector)].map((n) => n.textContent!.trim());
   const press = async (selector: string) => {
     click(el, selector);
     await settle();
@@ -37,14 +54,30 @@ async function open(url = '/admin', { db = fakeDb(BOOKS), auth = fakeAuth(true),
     submitForm(el);
     await settle();
   };
+
   const addPhotos = async (...names: string[]) => {
     const input = el.querySelector('input[type=file]') as HTMLInputElement;
-    Object.defineProperty(input, 'files', { configurable: true, value: names.map((n) => new File([''], n)) });
+    Object.defineProperty(input, 'files', {
+      configurable: true,
+      value: names.map((n) => new File([''], n)),
+    });
     input.dispatchEvent(new Event('change'));
     await settle();
   };
   const value = (selector: string) => (el.querySelector(selector) as HTMLInputElement).value;
-  return { db, auth, el, settle, all, press, dialog, submit, addPhotos, value, url: () => TestBed.inject(Router).url };
+  return {
+    db,
+    auth,
+    el,
+    settle,
+    all,
+    press,
+    dialog,
+    submit,
+    addPhotos,
+    value,
+    url: () => TestBed.inject(Router).url,
+  };
 }
 
 beforeAll(polyfillDialog);
@@ -99,7 +132,9 @@ describe('admin login', () => {
   it('requires email and password', async () => {
     const page = await open('/admin/login', { auth: fakeAuth() });
     await page.submit();
-    expect(page.all('.error')).toEqual(expect.arrayContaining(['Введіть email.', 'Введіть пароль.']));
+    expect(page.all('.error')).toEqual(
+      expect.arrayContaining(['Введіть email.', 'Введіть пароль.']),
+    );
     expect(page.auth.signInWithEmailAndPassword).not.toHaveBeenCalled();
   });
 
@@ -124,7 +159,11 @@ describe('admin login', () => {
     fill(page.el);
     await page.submit();
     await page.settle();
-    expect(auth.signInWithEmailAndPassword).toHaveBeenCalledWith(auth.auth, 'admin@example.com', 'secret');
+    expect(auth.signInWithEmailAndPassword).toHaveBeenCalledWith(
+      auth.auth,
+      'admin@example.com',
+      'secret',
+    );
     expect(page.url()).toBe('/admin');
     expect(page.db.getDocs).toHaveBeenCalled();
   });
@@ -146,9 +185,13 @@ describe('admin dashboard', () => {
     type(page.el, TITLE, 'Нова');
     type(page.el, 'select', '');
     await page.submit();
-    expect(page.all('.error')).toEqual(expect.arrayContaining([
-      'Введіть ціну — число, більше за нуль.', 'Оберіть статус.', 'Додайте хоча б одне фото.',
-    ]));
+    expect(page.all('.error')).toEqual(
+      expect.arrayContaining([
+        'Введіть ціну — число, більше за нуль.',
+        'Оберіть статус.',
+        'Додайте хоча б одне фото.',
+      ]),
+    );
     expect(page.value(TITLE)).toBe('Нова');
 
     type(page.el, PRICE, '50');
@@ -182,7 +225,11 @@ describe('admin dashboard', () => {
     await page.addPhotos('a.jpg');
     await page.submit();
     expect(page.db.addDoc).toHaveBeenCalledExactlyOnceWith('books', {
-      title: 'Нова', price: 50.5, status: 'sell', photos: ['data:image/jpeg;base64,AAA'], createdAt: 9,
+      title: 'Нова',
+      price: 50.5,
+      status: 'sell',
+      photos: ['data:image/jpeg;base64,AAA'],
+      createdAt: 9,
     });
     expect(page.dialog()).toContain('Книгу додано');
     expect(page.all('li b')).toEqual(['Нова', 'Друга', 'Перша']);
@@ -198,8 +245,14 @@ describe('admin dashboard', () => {
     type(page.el, 'select', 'sold');
     await page.submit();
     expect(page.db.setDoc).toHaveBeenCalledExactlyOnceWith('books/b', {
-      title: 'Оновлена', price: 200, status: 'sold', photos: ['p2'], createdAt: 2,
-      author: 'Автор', date: 2020, pages: 10,
+      title: 'Оновлена',
+      price: 200,
+      status: 'sold',
+      photos: ['p2'],
+      createdAt: 2,
+      author: 'Автор',
+      date: 2020,
+      pages: 10,
     });
     expect(page.dialog()).toContain('Зміни збережено');
     expect(page.all('li b')).toEqual(['Оновлена', 'Перша']);
@@ -208,22 +261,28 @@ describe('admin dashboard', () => {
   it.each([
     ['create', '.add', 'addDoc'],
     ['update', '.edit', 'setDoc'],
-  ] as const)('shows the server reason when %s fails and lets the admin retry', async (_, button, method) => {
-    fakeImaging();
-    const page = await open();
-    page.db[method].mockRejectedValueOnce({ message: 'Quota exceeded', code: 'resource-exhausted' });
-    await page.press(button);
-    type(page.el, TITLE, 'Назва');
-    type(page.el, PRICE, '5');
-    await page.addPhotos('a.jpg');
-    await page.submit();
-    expect(page.dialog()).toContain('Quota exceeded (resource-exhausted)');
-    expect(page.value(TITLE)).toBe('Назва');
-    await page.press('dialog button');
-    await page.submit();
-    expect(page.db[method]).toHaveBeenCalledTimes(2);
-    expect(page.all('li b')).toContain('Назва');
-  });
+  ] as const)(
+    'shows the server reason when %s fails and lets the admin retry',
+    async (_, button, method) => {
+      fakeImaging();
+      const page = await open();
+      page.db[method].mockRejectedValueOnce({
+        message: 'Quota exceeded',
+        code: 'resource-exhausted',
+      });
+      await page.press(button);
+      type(page.el, TITLE, 'Назва');
+      type(page.el, PRICE, '5');
+      await page.addPhotos('a.jpg');
+      await page.submit();
+      expect(page.dialog()).toContain('Quota exceeded (resource-exhausted)');
+      expect(page.value(TITLE)).toBe('Назва');
+      await page.press('dialog button');
+      await page.submit();
+      expect(page.db[method]).toHaveBeenCalledTimes(2);
+      expect(page.all('li b')).toContain('Назва');
+    },
+  );
 
   it('preselects the current status when editing', async () => {
     const page = await open('/admin', { db: fakeDb([{ ...BOOKS[0], status: 'progress' }]) });

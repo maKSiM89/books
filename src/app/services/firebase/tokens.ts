@@ -1,5 +1,5 @@
 import { inject, InjectionToken } from '@angular/core';
-import { FIREBASE_CONFIG } from '../config';
+import { FIREBASE_CONFIG } from '../../config';
 import type { AuthSdk } from './auth.sdk';
 import type { DbSdk } from './firestore.sdk';
 

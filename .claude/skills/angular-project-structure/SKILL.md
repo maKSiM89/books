@@ -4,41 +4,9 @@ description: Organize or scaffold an Angular project's folders using the small-p
 disable-model-invocation: true
 ---
 
-# Angular project structure (small project)
+# Angular project structure
 
-The target layout comes from the guide's small-project example. It groups code by kind: components in one folder, services in another. The guide's medium and large layouts are not captured here. If the project outgrows this layout, ask the user for that part of the guide before inventing a structure.
-
-## Reference layout (current working tree)
-
-```
-/src
-├── app
-│   ├── components
-│   │   ├── book-card
-│   │   ├── buy-dialog
-│   │   ├── catalog
-│   │   ├── header
-│   │   ├── hero
-│   │   ├── photo-slider
-│   │   ├── site-footer
-│   │   ├── support
-│   │   └── toast
-│   ├── services
-│   │   ├── books.service.ts
-│   │   └── toast.service.ts
-│   ├── util
-│   │   ├── format.ts
-│   │   ├── phone.spec.ts
-│   │   └── phone.ts
-│   ├── app.config.ts
-│   ├── app.html
-│   ├── app.ts
-│   ├── config.ts
-│   └── models.ts
-├── main.ts
-├── index.html
-└── styles.scss
-```
+The target layout comes from the guide's small-project example. It groups code by kind: components in one folder, services in another.
 
 ## Adapting it to this repo
 
@@ -59,9 +27,10 @@ src
 │   │       ├── <name>.html
 │   │       ├── <name>.scss
 │   │       └── <name>.spec.ts
-│   ├── services          # books.service.ts, toast.service.ts
-│   ├── util              # pure helpers (phone.ts, format.ts) and their specs
-│   ├── models.ts
+│   ├── services
+│   ├── util
+│   ├── pagges              # only if lazy-loaded modules exist
+|   |   └── <name>          # admin foe example
 │   ├── config.ts
 │   ├── app.ts / app.html / app.config.ts
 ├── main.ts
@@ -71,11 +40,12 @@ src
 
 ## Rules
 
-1. A component gets its own folder under `components/`, named after the component, holding its `.ts`, `.html`, `.css` and `.spec.ts`. Single-file components still get a folder, so the layout stays uniform.
-2. Services go in `services/`. File names end in `.service.ts`.
-3. Any other entities goes under the corresponding folder: `enums/`, `util/`, etc.
-4. Keep `app.*` root files at the top of `app/`.
-5. Use kebab-case file names and the Angular suffixes (`.service.ts`, `.spec.ts`).
+1. A pages folder is needed to a separate modules which are lazy-loaded. If the project has no lazy-loaded modules, do not create a pages folder.
+2. A component gets its own folder under `components/`, named after the component, holding its `.ts`, `.html`, `.css` and `.spec.ts`. Single-file components still get a folder, so the layout stays uniform.
+3. Services go in `services/`. File names end in `.service.ts`.
+4. Any other entities goes under the corresponding folder: `enums/`, `util/`, etc.
+5. Keep `app.*` root files at the top of `app/`.
+6. Use kebab-case file names and the Angular suffixes (`.service.ts`, `.spec.ts`).
 
 ## How to work
 

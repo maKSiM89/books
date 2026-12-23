@@ -4,7 +4,8 @@ import { firebaseApp } from './app.sdk';
 
 export const createAuthSdk = (config: FirebaseOptions) => ({
   auth: getAuth(firebaseApp(config)),
-  signInWithEmailAndPassword, signOut,
+  signInWithEmailAndPassword,
+  signOut,
 });
 
 export type AuthSdk = ReturnType<typeof createAuthSdk>;

@@ -2,8 +2,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Catalog } from './catalog';
-import { Book } from '../../models';
-import { FIREBASE_ENABLED } from '../../firebase/tokens';
+import { Book } from '../../interfaces/book';
+import { FIREBASE_ENABLED } from '../../services/firebase/tokens';
 
 const BOOKS: Book[] = [
   { title: 'Бета', price: 200, status: 'sell' },
@@ -13,14 +13,18 @@ const BOOKS: Book[] = [
 ];
 
 async function setup() {
-  TestBed.configureTestingModule({ providers: [
-      provideHttpClient(), provideHttpClientTesting(),
+  TestBed.configureTestingModule({
+    providers: [
+      provideHttpClient(),
+      provideHttpClientTesting(),
       { provide: FIREBASE_ENABLED, useValue: false },
     ],
   });
   const fixture = TestBed.createComponent(Catalog);
   fixture.detectChanges();
-  TestBed.inject(HttpTestingController).expectOne((r) => r.url === 'data/books.json').flush({ books: BOOKS });
+  TestBed.inject(HttpTestingController)
+    .expectOne((r) => r.url === 'data/books.json')
+    .flush({ books: BOOKS });
   await fixture.whenStable();
   fixture.detectChanges();
   return fixture;

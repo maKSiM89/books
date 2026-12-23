@@ -1,21 +1,12 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { BooksService } from '../../services/books.service';
 import { BookCard } from '../book-card/book-card';
-import { Book, STATUS } from '../../models';
-import { norm, num } from '../../util/format';
-
-type SortMode = 'default' | 'price-asc' | 'price-desc';
-/** `i` — індекс у масиві (ID книги, для кольору обкладинки). */
-interface Item {
-  b: Book;
-  i: number;
-}
-
-const COMPARATORS: Record<SortMode, ((a: Item, c: Item) => number) | null> = {
-  default: null,
-  'price-asc': (a, c) => num(a.b.price) - num(c.b.price),
-  'price-desc': (a, c) => num(c.b.price) - num(a.b.price),
-};
+import { Book } from '../../interfaces/book';
+import { Item } from '../../interfaces/item';
+import { SortMode } from '../../types/sort-mode.type';
+import { norm } from '../../util/format';
+import { STATUS } from '../../enum/book-status.enum';
+import { COMPARATORS } from '../../constants/sort-comparators.const';
 
 @Component({
   selector: 'app-catalog',
@@ -38,7 +29,9 @@ export class Catalog {
     const cmp = COMPARATORS[this.sort()];
     if (cmp) items.sort(cmp);
     // Заброньовані — в кінець (сортування стабільне, тож порядок усередині груп зберігається).
-    return items.sort((a, c) => +(norm(a.b.status) === STATUS.PENDING) - +(norm(c.b.status) === STATUS.PENDING));
+    return items.sort(
+      (a, c) => +(norm(a.b.status) === STATUS.PENDING) - +(norm(c.b.status) === STATUS.PENDING),
+    );
   });
 
   protected onQuery(e: Event): void {

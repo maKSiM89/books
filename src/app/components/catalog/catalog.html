@@ -3,8 +3,13 @@
     <div class="section__head">
       <h2 id="books-title">Каталог книг</h2>
       <div class="filters">
-        <input type="search" placeholder="Пошук за назвою…" aria-label="Пошук за назвою"
-          [value]="query()" (input)="onQuery($event)">
+        <input
+          type="search"
+          placeholder="Пошук за назвою…"
+          aria-label="Пошук за назвою"
+          [value]="query()"
+          (input)="onQuery($event)"
+        />
         <select aria-label="Сортування" (change)="onSort($event)">
           <option value="default">За замовчуванням</option>
           <option value="price-asc">Спершу дешевші</option>
@@ -13,11 +18,15 @@
       </div>
     </div>
     @if (svc.error()) {
-      <p class="notice">Не вдалося завантажити список книг. Оновіть сторінку або спробуйте пізніше.</p>
+      <p class="notice">
+        Не вдалося завантажити список книг. Оновіть сторінку або спробуйте пізніше.
+      </p>
     }
     <div class="grid" aria-live="polite">
       @if (svc.loading()) {
-        <div class="card card--skeleton"></div><div class="card card--skeleton"></div><div class="card card--skeleton"></div>
+        <div class="card card--skeleton"></div>
+        <div class="card card--skeleton"></div>
+        <div class="card card--skeleton"></div>
       }
       @for (it of list(); track it.i) {
         <app-book-card [book]="it.b" [index]="it.i" (buy)="buy.emit(it.b)" />

@@ -1,12 +1,15 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { SITE_CONFIG } from '../../../config';
-import { Book, BookStatus, STATUS } from '../../../models';
+import { Book } from '../../../interfaces/book';
 import { AdminBooksService } from '../../services/admin-books.service';
 import { AuthService } from '../../services/auth.service';
 import { DialogService } from '../../services/dialog.service';
 import { reason } from '../../util/reason';
-import { BookForm, STATUS_LABELS } from '../book-form/book-form';
+import { BookForm } from '../book-form/book-form';
+import { BookStatus } from '../../../types/book-status.type';
+import { STATUS } from '../../../enum/book-status.enum';
+import { STATUS_LABELS } from '../../../constants/book-status-labels.const';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -46,7 +49,10 @@ export class Dashboard {
 
   protected async remove(book: Book): Promise<void> {
     const confirmed = await this.dialog.confirm(
-      'Видалити книгу?', `«${book.title}» буде видалено назавжди.`, 'Видалити');
+      'Видалити книгу?',
+      `«${book.title}» буде видалено назавжди.`,
+      'Видалити',
+    );
     if (!confirmed) return;
     await this.run('Не вдалося видалити книгу', async () => {
       await this.svc.remove(book.id!);

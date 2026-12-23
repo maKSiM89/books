@@ -1,5 +1,19 @@
-dialog { border: 0; padding: 1.5rem; border-radius: var(--radius); width: min(420px, 100% - 2rem); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
-dialog::backdrop { background: rgba(6,47,87,.6); }
-h2 { font-size: 1.2rem; }
-p { overflow-wrap: anywhere; }
-.actions { justify-content: flex-end; }
+dialog {
+  border: 0;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  width: min(420px, 100% - 2rem);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+dialog::backdrop {
+  background: rgba(6, 47, 87, 0.6);
+}
+h2 {
+  font-size: 1.2rem;
+}
+p {
+  overflow-wrap: anywhere;
+}
+.actions {
+  justify-content: flex-end;
+}

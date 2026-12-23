@@ -1,6 +1,4 @@
-export const STATUS = { SALE: 'sell', PENDING: 'progress', SOLD: 'sold' } as const;
-
-export type BookStatus = (typeof STATUS)[keyof typeof STATUS];
+import { BookStatus } from '../types/book-status.type';
 
 export interface Book {
   /** ID документа та час створення — лише для книг із Firestore. */

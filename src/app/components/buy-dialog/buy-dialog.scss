@@ -1,11 +1,55 @@
-.modal { border: 0; padding: 0; border-radius: var(--radius); width: min(420px, 100% - 2rem); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
-.modal::backdrop { background: rgba(6,47,87,.6); }
-.modal__box { padding: 1.8rem; position: relative; display: grid; gap: .5rem; }
-.modal__close { position: absolute; right: .8rem; top: .6rem; border: 0; background: none; font-size: 1.8rem; cursor: pointer; color: var(--muted); }
-.modal h3 { color: var(--navy); margin: 0; }
-.modal__book { font-weight: 500; margin: 0 0 .5rem; }
-.modal label { font-weight: 500; }
+.modal {
+  border: 0;
+  padding: 0;
+  border-radius: var(--radius);
+  width: min(420px, 100% - 2rem);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+.modal::backdrop {
+  background: rgba(6, 47, 87, 0.6);
+}
+.modal__box {
+  padding: 1.8rem;
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+}
+.modal__close {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.6rem;
+  border: 0;
+  background: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--muted);
+}
+.modal h3 {
+  color: var(--navy);
+  margin: 0;
+}
+.modal__book {
+  font-weight: 500;
+  margin: 0 0 0.5rem;
+}
+.modal label {
+  font-weight: 500;
+}
 .modal input {
-  font: inherit; padding: .65rem 1rem; border: 2px solid #D5E0EC; border-radius: 12px; background: #fff; color: var(--ink); }
-.modal input:focus { border-color: var(--sky); outline: none; }
-.error { color: var(--red); font-size: .85rem; min-height: 1.2em; margin: 0; }
+  font: inherit;
+  padding: 0.65rem 1rem;
+  border: 2px solid #d5e0ec;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+.modal input:focus {
+  border-color: var(--sky);
+  outline: none;
+}
+.error {
+  color: var(--red);
+  font-size: 0.85rem;
+  min-height: 1.2em;
+  margin: 0;
+}

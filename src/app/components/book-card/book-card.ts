@@ -1,10 +1,16 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Book, STATUS } from '../../models';
+import { Book } from '../../interfaces/book';
 import { norm, num } from '../../util/format';
 import { SITE_CONFIG } from '../../config';
 import { PhotoSlider } from '../photo-slider/photo-slider';
+import { STATUS } from '../../enum/book-status.enum';
 
-const COVER_COLORS = [['#0B4A85', '#00A0E3'], ['#D23A2E', '#F08A3C'], ['#1E7F5C', '#5CC28F'], ['#5B3FA0', '#9B7BE0']];
+const COVER_COLORS = [
+  ['#0B4A85', '#00A0E3'],
+  ['#D23A2E', '#F08A3C'],
+  ['#1E7F5C', '#5CC28F'],
+  ['#5B3FA0', '#9B7BE0'],
+];
 
 @Component({
   selector: 'app-book-card',

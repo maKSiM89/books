@@ -1,16 +1,22 @@
 <header class="header" id="top">
   <div class="container header__inner">
     <a class="brand" href="#top" aria-label="Книжковий Миколай — на початок">
-      <img src="assets/img/logo.svg" alt="" width="48" height="48">
-      <span class="brand__name">Книжковий<br><b>Миколай</b></span>
+      <img src="assets/img/logo.svg" alt="" width="48" height="48" />
+      <span class="brand__name">Книжковий<br /><b>Миколай</b></span>
     </a>
-    <button class="burger" aria-label="Меню" [attr.aria-expanded]="open()" aria-controls="nav" (click)="open.set(!open())">
+    <button
+      class="burger"
+      aria-label="Меню"
+      [attr.aria-expanded]="open()"
+      aria-controls="nav"
+      (click)="open.set(!open())"
+    >
       <span></span><span></span><span></span>
     </button>
-    <nav class="nav" id="nav" [class.open]="open()" (click)="open.set(false)">
-      <a href="#about">Про акцію</a>
-      <a href="#support">Підтримай ЗСУ</a>
-      <a href="#contacts">Контакти</a>
+    <nav class="nav" id="nav" [class.open]="open()">
+      <a href="#about" (click)="open.set(false)">Про акцію</a>
+      <a href="#support" (click)="open.set(false)">Підтримай ЗСУ</a>
+      <a href="#contacts" (click)="open.set(false)">Контакти</a>
     </nav>
   </div>
 </header>

@@ -5,16 +5,40 @@ import { resizeImage } from './resize-image';
 
 describe('toBookDoc', () => {
   it('normalizes all fields', () => {
-    expect(toBookDoc({ id: 'x', title: ' Назва ', price: '12,5', status: 'sold', photos: ['p'],
-      author: ' Автор ', date: ' 2020 ', pages: '100' }, 7)).toStrictEqual({
-      title: 'Назва', price: 12.5, status: 'sold', photos: ['p'], createdAt: 7,
-      author: 'Автор', date: 2020, pages: 100,
+    expect(
+      toBookDoc(
+        {
+          id: 'x',
+          title: ' Назва ',
+          price: '12,5',
+          status: 'sold',
+          photos: ['p'],
+          author: ' Автор ',
+          date: ' 2020 ',
+          pages: '100',
+        },
+        7,
+      ),
+    ).toStrictEqual({
+      title: 'Назва',
+      price: 12.5,
+      status: 'sold',
+      photos: ['p'],
+      createdAt: 7,
+      author: 'Автор',
+      date: 2020,
+      pages: 100,
     });
   });
 
   it('omits empty optional fields and applies defaults', () => {
-    expect(toBookDoc({ title: 'Н', price: 1, author: ' ', date: '', pages: '' }, 1))
-      .toStrictEqual({ title: 'Н', price: 1, status: 'sell', photos: [], createdAt: 1 });
+    expect(toBookDoc({ title: 'Н', price: 1, author: ' ', date: '', pages: '' }, 1)).toStrictEqual({
+      title: 'Н',
+      price: 1,
+      status: 'sell',
+      photos: [],
+      createdAt: 1,
+    });
   });
 
   it('keeps a non-numeric date as text', () => {
@@ -24,7 +48,9 @@ describe('toBookDoc', () => {
 
 describe('reason', () => {
   it('shows the server message with its code', () => {
-    expect(reason({ message: 'Denied', code: 'permission-denied' })).toBe('Denied (permission-denied)');
+    expect(reason({ message: 'Denied', code: 'permission-denied' })).toBe(
+      'Denied (permission-denied)',
+    );
     expect(reason({ message: 'Error (auth/x).', code: 'auth/x' })).toBe('Error (auth/x).');
     expect(reason(new Error('boom'))).toBe('boom');
     expect(reason('text')).toBe('text');

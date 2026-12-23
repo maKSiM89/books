@@ -1,8 +1,13 @@
 import { TestBed } from '@angular/core/testing';
-import { FIREBASE_CONFIG } from '../config';
+import { FIREBASE_CONFIG } from '../../config';
 import { AUTH_SDK, DB_SDK, FIREBASE_ENABLED, FIREBASE_OPTIONS } from './tokens';
 
-const OPTIONS = { apiKey: 'test-key', authDomain: 'demo.firebaseapp.com', projectId: 'demo-books', appId: '1:1:web:1' };
+const OPTIONS = {
+  apiKey: 'test-key',
+  authDomain: 'demo.firebaseapp.com',
+  projectId: 'demo-books',
+  appId: '1:1:web:1',
+};
 
 const configure = (options: typeof FIREBASE_CONFIG) =>
   TestBed.configureTestingModule({ providers: [{ provide: FIREBASE_OPTIONS, useValue: options }] });

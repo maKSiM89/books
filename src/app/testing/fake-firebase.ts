@@ -1,24 +1,26 @@
 import { Provider } from '@angular/core';
-import { AUTH_SDK, DB_SDK, FIREBASE_ENABLED } from '../firebase/tokens';
-import { Book } from '../models';
+import { Book } from '../interfaces/book';
+import { AUTH_SDK, DB_SDK, FIREBASE_ENABLED } from '../services/firebase/tokens';
 
 /** Фейковий Firestore: посилання — це рядки шляхів, тож параметри легко перевіряти. */
 export function fakeDb(books: Book[] = []) {
-  const batch = { set: vi.fn(), commit: vi.fn(async () => {}) };
+  const batch = { set: vi.fn(), commit: vi.fn(async () => undefined) };
   return {
     db: 'DB',
     batch,
     collection: vi.fn((_db: unknown, path: string) => path),
-    doc: vi.fn((parent: string, path?: string, id?: string) => (path ? `${path}/${id}` : `${parent}/auto`)),
+    doc: vi.fn((parent: string, path?: string, id?: string) =>
+      path ? `${path}/${id}` : `${parent}/auto`,
+    ),
     query: vi.fn((ref: unknown, order: unknown) => ({ ref, order })),
     orderBy: vi.fn((field: string, direction: string) => `${field} ${direction}`),
-    getDocs: vi.fn(async (_query: unknown) => ({
+    getDocs: vi.fn(async () => ({
       docs: books.map(({ id, ...data }) => ({ id, data: () => data })),
     })),
-    getDoc: vi.fn(async (_ref: unknown) => ({ exists: (): boolean => true })),
-    addDoc: vi.fn(async (_ref: unknown, _data: unknown) => ({ id: 'new-id' })),
-    setDoc: vi.fn(async (_ref: unknown, _data: unknown) => {}),
-    deleteDoc: vi.fn(async (_ref: unknown) => {}),
+    getDoc: vi.fn(async () => ({ exists: (): boolean => true })),
+    addDoc: vi.fn(async () => ({ id: 'new-id' })),
+    setDoc: vi.fn(async () => undefined),
+    deleteDoc: vi.fn(async () => undefined),
     writeBatch: vi.fn(() => batch),
   };
 }
@@ -28,14 +30,14 @@ export const ADMIN_USER = { uid: 'u1', email: 'admin@example.com' };
 export function fakeAuth(signedIn = false) {
   const auth = {
     currentUser: (signedIn ? ADMIN_USER : null) as { uid: string; email: string | null } | null,
-    authStateReady: vi.fn(async () => {}),
+    authStateReady: vi.fn(async () => undefined),
   };
   return {
     auth,
-    signInWithEmailAndPassword: vi.fn(async (_auth: unknown, _email: string, _password: string) => ({
+    signInWithEmailAndPassword: vi.fn(async () => ({
       user: ADMIN_USER,
     })),
-    signOut: vi.fn(async (_auth: unknown) => {}),
+    signOut: vi.fn(async () => undefined),
   };
 }
 

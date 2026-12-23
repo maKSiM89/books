@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { AUTH_SDK, DB_SDK } from '../../firebase/tokens';
+import { AUTH_SDK, DB_SDK } from '../../services/firebase/tokens';
 import { reason } from '../util/reason';
 
 const WRONG_CREDENTIALS = 'Неправильний email або пароль.';

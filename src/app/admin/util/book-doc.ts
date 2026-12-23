@@ -1,4 +1,5 @@
-import { Book, STATUS } from '../../models';
+import { STATUS } from '../../enum/book-status.enum';
+import { Book } from '../../interfaces/book';
 import { num } from '../../util/format';
 
 /** Документ books/{id}. Порожні необов'язкові поля пропускаємо: Firestore не приймає undefined. */
