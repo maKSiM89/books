@@ -4,12 +4,13 @@ import { TestBed } from '@angular/core/testing';
 import { Catalog } from './catalog';
 import { Book } from '../../interfaces/book';
 import { FIREBASE_ENABLED } from '../../services/firebase/tokens';
+import { STATUS } from '../../enum/book-status.enum';
 
 const BOOKS: Book[] = [
-  { title: 'Бета', price: 200, status: 'sell' },
-  { title: 'Альфа', price: 100, status: 'progress' },
-  { title: 'Гамма', price: 50, status: 'sell' },
-  { title: 'Продана', price: 10, status: 'sold' },
+  { title: 'Бета', price: 200, status: STATUS.SALE },
+  { title: 'Альфа', price: 100, status: STATUS.PENDING },
+  { title: 'Гамма', price: 50, status: STATUS.SALE },
+  { title: 'Продана', price: 10, status: STATUS.SOLD },
 ];
 
 async function setup() {

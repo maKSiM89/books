@@ -7,6 +7,8 @@ const OPTIONS = {
   authDomain: 'demo.firebaseapp.com',
   projectId: 'demo-books',
   appId: '1:1:web:1',
+  messagingSenderId: '1',
+  storageBucket: 'demo.appspot.com',
 };
 
 const configure = (options: typeof FIREBASE_CONFIG) =>
