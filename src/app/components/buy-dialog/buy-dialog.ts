@@ -5,6 +5,7 @@ import { SITE_CONFIG } from '../../config';
 import { num } from '../../util/format';
 import { normalizePhone } from '../../util/phone';
 import { ToastService } from '../../services/toast.service';
+import { BooksService } from '../../services/books.service';
 
 @Component({
   selector: 'app-buy-dialog',
@@ -16,7 +17,10 @@ export class BuyDialog {
   private readonly dlg = viewChild.required<ElementRef<HTMLDialogElement>>('dlg');
   private readonly nameInput = viewChild.required<ElementRef<HTMLInputElement>>('nameInput');
   private readonly toast = inject(ToastService);
+  private readonly books = inject(BooksService);
   private book: Book | null = null;
+  /** Уже заброньована книга: повтор після збою відправки не бронює її вдруге. */
+  private reservedBook: Book | null = null;
 
   private readonly model = signal({ name: '', phone: '' });
   protected readonly orderForm = form(this.model, (p) => {
@@ -57,7 +61,12 @@ export class BuyDialog {
     this.sendError.set('');
     void submit(this.orderForm, async () => {
       this.sending.set(true);
+      const book = this.book;
       try {
+        if (book && book !== this.reservedBook) {
+          await this.books.reserve(book);
+          this.reservedBook = book;
+        }
         const F = SITE_CONFIG.GOOGLE_FORM;
         const { name, phone } = this.model();
         // no-cors: відповідь Google прочитати не можна, помилку видно лише при збої мережі
@@ -67,7 +76,7 @@ export class BuyDialog {
           body: new URLSearchParams({
             [F.NAME]: name.trim(),
             [F.PHONE]: normalizePhone(phone) ?? phone,
-            [F.BOOK]: this.book?.title ?? '',
+            [F.BOOK]: book?.title ?? '',
           }),
         });
         this.dlg().nativeElement.close();
@@ -75,7 +84,11 @@ export class BuyDialog {
           'Дякуємо! Замовлення надіслано — ми вам зателефонуємо, щоб узгодити деталі.',
         );
       } catch {
-        this.sendError.set('Не вдалося надіслати. Спробуйте ще раз за хвилину.');
+        this.sendError.set(
+          book === this.reservedBook
+            ? 'Не вдалося надіслати. Спробуйте ще раз за хвилину.'
+            : 'Не вдалося забронювати. Можливо, книгу вже замовили: оновіть сторінку або спробуйте за хвилину.',
+        );
       } finally {
         this.sending.set(false);
       }

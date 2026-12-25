@@ -25,9 +25,18 @@ service cloud.firestore {
         && (!('pages' in book) || (book.pages is number && book.pages > 0));
     }
 
+    // Покупець без входу може лише забронювати книгу: статус sell → progress.
+    // Друге бронювання тієї самої книги вже не пройде.
+    function isReservation() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && resource.data.status == 'sell'
+        && request.resource.data.status == 'progress';
+    }
+
     match /books/{bookId} {
       allow read: if true;
-      allow create, update: if isAdmin() && isValidBook();
+      allow create: if isAdmin() && isValidBook();
+      allow update: if (isAdmin() && isValidBook()) || isReservation();
       allow delete: if isAdmin();
     }
 

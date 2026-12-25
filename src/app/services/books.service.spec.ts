@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { fakeDb } from '../testing/fake-db.fake';
 import { firebaseProviders } from '../testing/firebase-providers.fake';
 import { BooksService } from './books.service';
+import { STATUS } from '../enum/book-status.enum';
 
 const settle = () => TestBed.inject(ApplicationRef).whenStable();
 
@@ -46,5 +47,28 @@ describe('BooksService', () => {
 
     expect(service.books()).toEqual([]);
     expect(db.getDocs).not.toHaveBeenCalled();
+  });
+
+  it('reserves a book by writing only its status and updates the list', async () => {
+    const db = fakeDb([{ id: 'a', title: 'А', price: 1, status: STATUS.SALE }]);
+    TestBed.configureTestingModule({ providers: firebaseProviders(db) });
+    const service = TestBed.inject(BooksService);
+    await settle();
+
+    await service.reserve(service.books()[0]);
+
+    expect(db.updateDoc).toHaveBeenCalledWith('books/a', { status: STATUS.PENDING });
+    expect(service.books()[0].status).toBe(STATUS.PENDING);
+  });
+
+  it('does not reserve anything while Firebase is not configured', async () => {
+    const db = fakeDb();
+    TestBed.configureTestingModule({
+      providers: [...firebaseProviders(db, undefined, false), provideHttpClientTesting()],
+    });
+
+    await TestBed.inject(BooksService).reserve({ id: 'a', title: 'А', price: 1 });
+
+    expect(db.updateDoc).not.toHaveBeenCalled();
   });
 });

@@ -10,6 +10,7 @@ import {
   orderBy,
   query,
   setDoc,
+  updateDoc,
   writeBatch,
 } from 'firebase/firestore/lite';
 import { firebaseApp } from './app.sdk';
@@ -25,7 +26,6 @@ export const createDbSdk = (config: FirebaseOptions) => ({
   orderBy,
   query,
   setDoc,
+  updateDoc,
   writeBatch,
 });
-
-export type DbSdk = ReturnType<typeof createDbSdk>;

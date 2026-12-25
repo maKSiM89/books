@@ -19,6 +19,7 @@ export function fakeDb(books: Book[] = []) {
     addDoc: vi.fn(async () => ({ id: 'new-id' })),
     setDoc: vi.fn(async () => undefined),
     deleteDoc: vi.fn(async () => undefined),
+    updateDoc: vi.fn(async () => undefined),
     writeBatch: vi.fn(() => batch),
   };
 }
