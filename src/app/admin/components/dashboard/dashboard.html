@@ -39,7 +39,7 @@
         <button type="button" class="btn btn--line retry" (click)="load()">Повторити</button>
       }
       @default {
-        @if (!books().length) {
+        @if (!svc.books().length) {
           <div class="panel">
             <p>Поки що немає жодної книги. Можна перенести книги, які вже є на сайті.</p>
             <button
@@ -52,8 +52,53 @@
             </button>
           </div>
         }
+        @if (svc.books().length) {
+          <div class="filters">
+            <label class="field">
+              Пошук
+              <input
+                type="search"
+                placeholder="Назва або автор…"
+                [value]="query()"
+                (input)="onQuery($event)"
+              />
+            </label>
+            <label class="field">
+              Статус
+              <select (change)="onStatusFilter($event)">
+                <option value="all" [selected]="statusFilter() === 'all'">Усі</option>
+                @for (value of statusOptions; track value) {
+                  <option [value]="value" [selected]="statusFilter() === value">
+                    {{ labels[value] }}
+                  </option>
+                }
+              </select>
+            </label>
+            <label class="field">
+              Сортування
+              <select (change)="onSort($event)">
+                @for (value of sortOptions; track value) {
+                  <option [value]="value" [selected]="sort() === value">
+                    {{ sortLabels[value] }}
+                  </option>
+                }
+              </select>
+            </label>
+          </div>
+          <p class="small" aria-live="polite">
+            Показано {{ books().length }} з {{ svc.books().length }}
+          </p>
+          @if (!books().length) {
+            <div class="panel">
+              <p>Нічого не знайдено.</p>
+              <button type="button" class="btn btn--line reset" (click)="resetFilters()">
+                Скинути
+              </button>
+            </div>
+          }
+        }
         <ul>
-          @for (book of books(); track book.id) {
+          @for (book of pageBooks(); track book.id) {
             <li class="panel">
               <img [src]="book.photos?.[0]" alt="" />
               <div class="info">
@@ -84,6 +129,27 @@
             </li>
           }
         </ul>
+        @if (pageCount() > 1) {
+          <nav class="pager" aria-label="Сторінки">
+            <button
+              type="button"
+              class="btn btn--line prev"
+              [disabled]="currentPage() === 1"
+              (click)="goTo(currentPage() - 1)"
+            >
+              ← Назад
+            </button>
+            <span>Сторінка {{ currentPage() }} з {{ pageCount() }}</span>
+            <button
+              type="button"
+              class="btn btn--line next"
+              [disabled]="currentPage() === pageCount()"
+              (click)="goTo(currentPage() + 1)"
+            >
+              Далі →
+            </button>
+          </nav>
+        }
       }
     }
   }

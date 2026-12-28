@@ -5,6 +5,8 @@ Do:
 
 Do not:
 
+- Do not run tests or linters, or otherwise verify changes. Verification is the developer's job.
+
 
 # Secrets
 

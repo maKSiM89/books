@@ -18,16 +18,26 @@ service cloud.firestore {
         && book.photos is list && book.photos.size() >= 1 && book.photos.size() <= 6
         && book.photos[0] is string
         && book.photos[0].size() <= 900000
-        && book.photos[0].matches('^data:image/[a-zA-Z0-9.+-]+;base64,.*$')
+        // Завантажені в адмінці фото — data URL; імпортовані з books.json — файли сайту.
+        && book.photos[0].matches('^(data:image/[a-zA-Z0-9.+-]+;base64,|assets/img/).*$')
         && book.createdAt is number
         && (!('author' in book) || (book.author is string && book.author.size() <= 300))
         && (!('date' in book) || book.date is number || (book.date is string && book.date.size() <= 50))
         && (!('pages' in book) || (book.pages is number && book.pages > 0));
     }
 
+    // Покупець без входу може лише забронювати книгу: статус sell → progress.
+    // Друге бронювання тієї самої книги вже не пройде.
+    function isReservation() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && resource.data.status == 'sell'
+        && request.resource.data.status == 'progress';
+    }
+
     match /books/{bookId} {
       allow read: if true;
-      allow create, update: if isAdmin() && isValidBook();
+      allow create: if isAdmin() && isValidBook();
+      allow update: if (isAdmin() && isValidBook()) || isReservation();
       allow delete: if isAdmin();
     }
 

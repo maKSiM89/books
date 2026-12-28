@@ -3,6 +3,7 @@ import { click, polyfillDialog } from '../../testing/dom';
 import { fakeDb } from '../../testing/fake-db.fake';
 import { firebaseProviders } from '../../testing/firebase-providers.fake';
 import { Shop } from './shop';
+import { STATUS } from '../../enum/book-status.enum';
 
 describe('Shop', () => {
   it('reloads the books every time the shop is opened', async () => {
@@ -20,7 +21,7 @@ describe('Shop', () => {
     polyfillDialog();
     TestBed.configureTestingModule({
       providers: firebaseProviders(
-        fakeDb([{ id: '1', title: 'Кобзар', price: 100, status: 'sell' }]),
+        fakeDb([{ id: '1', title: 'Кобзар', price: 100, status: STATUS.SALE }]),
       ),
     });
     const fixture = TestBed.createComponent(Shop);
